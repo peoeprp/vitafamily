@@ -1052,7 +1052,7 @@ img { max-width: 100%; display: block; }
 .vh { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
 .vh__text { display: flex; flex-direction: column; justify-content: center;
   padding: 120px 56px 56px max(16px, calc((100vw - 1200px) / 2)); }
-.vh__media { min-height: 100vh; background: var(--img) center / cover no-repeat; }
+.vh__media { min-height: 100vh; background-image: var(--img); background-size: cover; background-position: center; background-repeat: no-repeat; }
 .vh__lead { max-width: 460px; margin: 28px 0 0; font-size: 17px; color: var(--muted); }
 .vh .hero__actions { margin-top: 32px; flex-wrap: wrap; }
 .vh__info { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; }
@@ -1151,7 +1151,7 @@ img { max-width: 100%; display: block; }
    ===================================================================== */
 .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; height: 100vh; padding: 86px 10px 10px; background: var(--bg); }
 .card { position: relative; overflow: hidden; display: flex; align-items: flex-end; color: #fff; isolation: isolate; border-radius: 4px; }
-.card__bg { position: absolute; inset: 0; z-index: -2; background: var(--img) center / cover no-repeat; transition: transform 1s ease; }
+.card__bg { position: absolute; inset: 0; z-index: -2; background-image: var(--img); background-size: cover; background-position: var(--pos, center); background-repeat: no-repeat; transition: transform 1s ease; }
 .card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,.05) 62%); }
 .card:hover .card__bg { transform: scale(1.06); }
 .card__body { display: flex; flex-direction: column; gap: 6px; padding: 30px 26px; width: 100%; }
@@ -1189,7 +1189,7 @@ img { max-width: 100%; display: block; }
 .cs-title span { display: block; margin-top: 14px; font-size: .42em; line-height: 1.25; color: var(--muted); letter-spacing: .02em; }
 .cs-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
 .cs-tags span { padding: 7px 14px; background: var(--soft); border-radius: 999px; font-size: 13px; }
-.cs-photo { position: relative; display: flex; align-items: flex-end; justify-content: flex-start; background-position: center 30% !important; }
+.cs-photo { position: relative; display: flex; align-items: flex-end; justify-content: flex-start; background-position: center 25% !important; }
 .cs-photo span { margin: 20px; padding: 6px 12px; background: rgba(255,255,255,.7); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 .cs-photo.has-photo span { display: none; }
 .cs-ribbon { overflow: hidden; background: var(--ink); color: var(--bg); }
@@ -1309,3 +1309,64 @@ img { max-width: 100%; display: block; }
   .logo__text { font-size: 20px; }
   .projects__btn { padding: 8px 10px; font-size: 10px; letter-spacing: .1em; }
 }
+
+/* =====================================================================
+   Логотип: «since 2020» по нижней строке логотипа
+   ===================================================================== */
+.logo--brand { align-items: flex-end; gap: 12px; }
+.logo__img { height: 44px; }
+.logo__since { padding-left: 0; border-left: 0; line-height: 1; font-size: 11px; letter-spacing: .22em; transform: translateY(1px); color: var(--ink); opacity: .7; }
+.header.scrolled .logo__img { height: 36px; }
+@media (max-width: 900px) {
+  .logo__img { height: 32px; }
+  .logo__since { font-size: 9px; letter-spacing: .16em; }
+}
+
+/* =====================================================================
+   Все фото — формат 3:4
+   ===================================================================== */
+/* первый экран: слайдер 3:4 на всю высоту экрана */
+.vh { grid-template-columns: 1fr auto; }
+.vh__media.hs { height: 100vh; min-height: 0; aspect-ratio: 3 / 4; width: auto; max-width: 56vw; }
+.hs__slide img { object-fit: cover; }
+.hs__slide::before { display: none; }
+/* пакетное предложение, банкет, фуршет, меню, галерея */
+.package { align-items: center; grid-template-columns: auto 1fr; }
+.package__media { min-height: 0 !important; height: auto; aspect-ratio: 3 / 4; width: min(520px, 42vw); align-self: stretch; }
+.format__media { aspect-ratio: 3 / 4 !important; }
+.split__media { aspect-ratio: 3 / 4 !important; }
+.gal-item, .gal-all__grid .gal-item { aspect-ratio: 3 / 4 !important; }
+.gal-grid .gal-item:nth-child(6n+1) { grid-column: auto; grid-row: auto; }
+.gal-grid { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 900px) {
+  .vh { grid-template-columns: 1fr; }
+  .vh__media.hs { height: auto; width: 100%; max-width: none; aspect-ratio: 3 / 4; }
+  .package { grid-template-columns: 1fr; }
+  .package__media { width: 100%; aspect-ratio: 3 / 4 !important; }
+  .format__media { aspect-ratio: 3 / 4 !important; }
+  .gal-grid { grid-template-columns: 1fr 1fr; }
+  .gal-grid .gal-item:nth-child(6n+1) { aspect-ratio: 3 / 4 !important; }
+}
+.package__media { align-self: center !important; height: auto !important; }
+@media (min-width: 901px) { .package { align-items: center; } .package__media { margin: 32px 0 32px 32px; } }
+
+/* Leckoff: подзаголовок в стиле подписей «Для праздников», значок метро */
+.vh__tagline { margin-top: 22px; font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.metro { display: inline-flex; align-items: center; gap: 6px; }
+.metro img { width: 16px; height: auto; flex: none; }
+
+/* Цена пакетного предложения — тем же размером, что и заголовок «Праздник на 20 гостей» */
+.package__price strong { font-size: clamp(28px, 4vw, 54px); font-weight: 300; letter-spacing: 0; line-height: 1.05; }
+.terms__row span:last-child, .terms__row .terms__num { white-space: nowrap; }
+
+/* Логотип не меняет размер при прокрутке */
+.logo__img, .header.scrolled .logo__img { height: 44px; transition: none; }
+@media (max-width: 900px) { .logo__img, .header.scrolled .logo__img { height: 32px; } }
+.package__actions .btn--tg { grid-column: 1 / -1; }
+@media (min-width: 901px) { .package__body { padding-bottom: 56px; } }
+.legal__note { margin-top: 28px; font-size: 12px !important; }
+
+/* Консалтинг: фото Виталики в правой колонке, как слайдер на других страницах (3:4) */
+.vh--consult .vh__media.cs-photo { height: 100vh; min-height: 0; aspect-ratio: 3 / 4; max-width: 56vw; }
+@media (max-width: 900px) { .vh--consult .vh__media.cs-photo { height: auto; width: 100%; max-width: none; aspect-ratio: 3 / 4; } }
