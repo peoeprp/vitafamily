@@ -50,13 +50,25 @@
         <a href="#menu" class="btn btn--fill">Меню</a>
         <a href="#banquet" class="btn btn--dark">Банкет</a>
         <a href="#buffet" class="btn btn--dark">Фуршет</a>
+        <a href="#" class="btn btn--dark vh__date-btn" data-open="datesModal">Свободные даты</a>
       </div>
       <div class="vh__info">
         <div><b>Для праздников</b>Два банкетных зала: гостиная до 16 гостей и основной зал до 60</div>
         <div><b>Телефон</b><a href="tel:+79218066517">+7 (921) 806-65-17</a></div>
       </div>
     </div>
-    <div class="vh__media" style="--img: url('img/leskoff/hero-table.jpg'), linear-gradient(135deg,#6b4a33,#26140C)"></div>
+    <div class="vh__media hs" data-hero-slider="lk-main,lk-living" style="--grad: linear-gradient(135deg,#6b4a33,#26140C)">
+      <div class="hs__track">
+        <div class="hs__slide is-active" style="--img: url('img/leskoff/hero-table.jpg')"><img src="img/leskoff/hero-table.jpg" alt="" loading="eager"></div>
+        <div class="hs__slide" style="--img: url('img/leskoff/tile.jpg')"><img src="img/leskoff/tile.jpg" alt="" loading="lazy"></div>
+        <div class="hs__slide" style="--img: url('img/leskoff/news-banquet.jpg')"><img src="img/leskoff/news-banquet.jpg" alt="" loading="lazy"></div>
+        <div class="hs__slide" style="--img: url('img/leskoff/interior.jpg')"><img src="img/leskoff/interior.jpg" alt="" loading="lazy"></div>
+        <div class="hs__slide" style="--img: url('img/leskoff/wedding-2.jpg')"><img src="img/leskoff/wedding-2.jpg" alt="" loading="lazy"></div>
+      </div>
+      <button class="hs__arrow hs__arrow--prev" type="button" aria-label="Предыдущее фото">←</button>
+      <button class="hs__arrow hs__arrow--next" type="button" aria-label="Следующее фото">→</button>
+      <div class="hs__dots"></div>
+    </div>
   </section>
 
   <!-- Якорное подменю -->
@@ -110,7 +122,7 @@
 
       <!-- Акцент: пакетное предложение -->
       <div class="package reveal">
-        <div class="package__media" style="--img: url('img/leskoff/hall.jpg'), linear-gradient(135deg,#6b4a33,#26140C)">
+        <div class="package__media" style="--img: url('img/leskoff/news-banquet.jpg'), linear-gradient(135deg,#6b4a33,#26140C)">
           <span class="package__badge">Выгода 35 000 ₽</span>
         </div>
         <div class="package__body">
@@ -193,7 +205,7 @@
         </ul>
         <div class="terms__extras">
           <a href="#" class="extra" data-open="condModal" data-tab-open="cd-decor"><b>Дополнительный декор</b><span>скатерти, цветы, свечи — от 500 ₽</span></a>
-          <a href="#" class="extra" data-open="condModal" data-tab-open="cd-drinks"><b>Напитки</b><span>свой алкоголь, пробковый сбор 450 ₽</span></a>
+          <a href="#" class="extra" data-open="condModal" data-tab-open="cd-drinks"><b>Напитки</b><span>свой алкоголь, пробковый сбор 500 ₽</span></a>
           <a href="#" class="extra" data-open="condModal" data-tab-open="cd-bake"><b>Печём сами</b><span>торты, тирамису, каравай</span></a>
         </div>
         <div class="terms__contact">
@@ -213,12 +225,12 @@
       <div class="eyebrow">Фото</div>
       <h2 class="h2">Галерея</h2>
       <div class="gal-tabs">
-        <button class="gal-tab is-active" data-gal="lk-living">Гостиная</button>
-        <button class="gal-tab" data-gal="lk-main">Основной зал</button>
+        <button class="gal-tab is-active" data-gal="lk-main">Основной зал</button>
+        <button class="gal-tab" data-gal="lk-living">Гостиная</button>
       </div>
-      <div class="gal-grid is-active" data-gal-panel="lk-living">
+      <div class="gal-grid is-active" data-gal-panel="lk-main">
       </div>
-      <div class="gal-grid" data-gal-panel="lk-main">
+      <div class="gal-grid" data-gal-panel="lk-living">
       </div>
     </div>
   </section>
@@ -671,7 +683,7 @@
         <div class="dish"><span class="dish__name">Домашние лимонады, морс в ассортименте</span><span class="dish__price dish__weight">безлимит</span></div>
         <div class="dish"><span class="dish__name">Чай, кофе</span><span class="dish__price dish__weight">безлимит</span></div>
         <div class="dish"><span class="dish__name">Фуршет</span><span class="dish__price dish__weight">40 шт</span><span class="dish__desc">ассорти канапе</span></div>
-        <div class="dish"><span class="dish__name">Праздничный торт</span><span class="dish__price dish__weight">2 кг</span><span class="dish__desc">можно увеличить: +3 000 ₽/кг</span></div>
+        <div class="dish"><span class="dish__name">Праздничный торт</span><span class="dish__price dish__weight">2 кг</span><span class="dish__desc">можно увеличить: +3 500 ₽/кг</span></div>
         <div class="dish"><span class="dish__name">Кондитерский фейерверк или свечи в торт</span><span class="dish__price dish__weight"></span></div>
         <div class="dish"><span class="dish__name">Пробковый сбор</span><span class="dish__price dish__weight"></span></div>
         <div class="dish"><span class="dish__name">Горка шампанского с сухим льдом</span><span class="dish__price dish__weight"></span></div>
@@ -704,19 +716,20 @@
       <div class="menu-panel active" id="cd-decor">
         <div class="dish"><span class="dish__name">Бархатные и цветные скатерти</span><span class="dish__price dish__weight">5 000 ₽</span><span class="dish__desc">за стол</span></div>
         <div class="dish"><span class="dish__name">Подстановочные тарелки в стиле Pinterest</span><span class="dish__price dish__weight">500 ₽</span><span class="dish__desc">за комплект</span></div>
-        <div class="dish"><span class="dish__name">Декор живыми цветами в стиле Bud Vases</span><span class="dish__price dish__weight">40 000 ₽</span><span class="dish__desc">цветовая гамма на выбор, аренда ваз, античные, насыпные и чайные свечи</span></div>
+        <div class="dish"><span class="dish__name">Декор живыми цветами в стиле Bud Vases</span><span class="dish__price dish__weight">50 000 ₽</span><span class="dish__desc">цветовая гамма на выбор, аренда ваз, античные, насыпные и чайные свечи</span></div>
         <div class="dish"><span class="dish__name">Декор в русском стиле</span><span class="dish__price dish__weight">40 000 ₽</span><span class="dish__desc">маки, баранки, колоски, красные свечи</span></div>
         <div class="dish"><span class="dish__name">Насыпные свечи на столах</span><span class="dish__price dish__weight">10 000 ₽</span><span class="dish__desc">20 шт., время горения 6–7 часов</span></div>
       </div>
       <div class="menu-panel" id="cd-drinks">
         <div class="dish"><span class="dish__name">Свой алкоголь</span><span class="dish__price dish__weight"></span><span class="dish__desc">можно полностью привезти с собой, в том числе за сутки до мероприятия. Обязательное условие — наличие акцизных марок</span></div>
-        <div class="dish"><span class="dish__name">Пробковый сбор</span><span class="dish__price dish__weight">450 ₽</span><span class="dish__desc">с гостя</span></div>
+        <div class="dish"><span class="dish__name">Пробковый сбор</span><span class="dish__price dish__weight">500 ₽</span><span class="dish__desc">с гостя</span></div>
         <div class="dish"><span class="dish__name">Безалкогольные напитки</span><span class="dish__price dish__weight"></span><span class="dish__desc">просим не приносить с собой</span></div>
-        <div class="dish"><span class="dish__name">Горка шампанского с сухим льдом</span><span class="dish__price dish__weight">6 000 ₽</span><span class="dish__desc">шампанское заказчика</span></div>
+        <div class="dish"><span class="dish__name">Горка шампанского с сухим льдом</span><span class="dish__price dish__weight">11 000 ₽</span><span class="dish__desc">шампанское заказчика</span></div>
       </div>
       <div class="menu-panel" id="cd-bake">
-        <div class="dish"><span class="dish__name">Торты</span><span class="dish__price dish__weight">3 000 ₽/кг</span><span class="dish__desc">минимум 2 кг; ванильный, шоколадный, красный бархат, ягодный декор</span></div>
-        <div class="dish"><span class="dish__name">Торт «Тирамису»</span><span class="dish__price dish__weight">4 000 ₽/кг</span><span class="dish__desc">минимум 2 кг</span></div>
+        <div class="dish"><span class="dish__name">Торты</span><span class="dish__price dish__weight">3 500 ₽/кг</span><span class="dish__desc">минимум 2 кг; ванильный, шоколадный, красный бархат, ягодный декор</span></div>
+        <div class="dish"><span class="dish__name">Торт «Тирамису»</span><span class="dish__price dish__weight">4 500 ₽/кг</span><span class="dish__desc">минимум 2 кг</span></div>
+        <div class="dish"><span class="dish__name">Украшение торта</span><span class="dish__price dish__weight">1 000 ₽</span><span class="dish__desc">ягоды, цветы или надпись</span></div>
         <div class="dish"><span class="dish__name">Тирамису в креманках</span><span class="dish__price dish__weight">600 ₽</span><span class="dish__desc">за штуку</span></div>
         <div class="dish"><span class="dish__name">Каравай</span><span class="dish__price dish__weight">2 500 ₽</span></div>
         <div class="dish"><span class="dish__name">Свой торт</span><span class="dish__price dish__weight">1 000 ₽/кг</span><span class="dish__desc">сервисный сбор</span></div>
@@ -735,6 +748,43 @@
       <a class="call__phone" href="tel:+79218066517">+7 (921) 806-65-17</a>
       <a class="btn btn--fill call__btn" href="tel:+79218066517">Позвонить</a>
       <p class="call__hours">Ежедневно с 10:00 до 22:00</p>
+    </div>
+  </div>
+
+  <!-- ПОПАП: СВОБОДНЫЕ ДАТЫ (календарь из Google Таблицы) -->
+  <div class="modal" id="datesModal">
+    <div class="modal__box bk">
+      <button class="modal__close" aria-label="Закрыть">×</button>
+      <div class="eyebrow">Leckoff · кафе</div>
+      <h2 class="h2">Свободные даты</h2>
+      <p class="muted bk__lead">В Leckoff два зала: основной до 60 гостей и гостиная до 16. Выберите дату — покажем, что свободно, и подтвердим по телефону.</p>
+      <div class="bk__grid">
+        <div class="bk__cal" data-booking="leckoff">
+          <div class="bk__head">
+            <button type="button" class="bk__nav" data-step="-1" aria-label="Предыдущий месяц">←</button>
+            <b class="bk__month"></b>
+            <button type="button" class="bk__nav" data-step="1" aria-label="Следующий месяц">→</button>
+          </div>
+          <div class="bk__week"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
+          <div class="bk__days"></div>
+          <div class="bk__legend">
+            <span><i class="is-free"></i>свободно</span>
+            <span><i class="is-part"></i>занят один зал — уточняйте</span>
+            <span><i class="is-busy"></i>полное закрытие</span>
+          </div>
+          <p class="bk__status"></p>
+        </div>
+        <div class="bk__pick">
+          <div class="bk__picked">
+            <span class="bk__label">Ваша дата</span>
+            <b class="bk__date">Выберите дату в календаре</b>
+            <span class="bk__note"></span>
+          </div>
+          <a class="btn btn--fill bk__btn" href="tel:+79218066517">Позвонить: +7 (921) 806-65-17</a>
+          <a class="btn btn--dark bk__btn btn--tg" href="https://t.me/Cafe_Leskoff" target="_blank" rel="noopener">Написать в Telegram</a>
+          <p class="bk__hours">Гостиная — до 16 гостей · основной зал — до 60 гостей</p>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -760,6 +810,7 @@
     <button class="lightbox__nav lightbox__nav--next" aria-label="Следующее фото">→</button>
   </div>
 
+  <script src="booking-config.js"></script>
   <script src="gallery-config.js"></script>
   <script src="script.js"></script>
 </body>

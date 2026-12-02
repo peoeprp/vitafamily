@@ -293,13 +293,19 @@ document.querySelectorAll('.projects').forEach(p => {
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && all.classList.contains('open') && !document.querySelector('.lightbox.open')) close(); });
   }
 
+  const cache = {};
+  window.vitaGalleryPhotos = key => {
+    if (!cache[key]) {
+      const folder = cfg.folders && cfg.folders[key];
+      cache[key] = (cfg.apiKey && folder)
+        ? driveList(folder).catch(e => { console.warn('Галерея: не удалось загрузить фото с Google Диска', e); return []; })
+        : Promise.resolve([]);
+    }
+    return cache[key];
+  };
   const setup = async (grid, sec) => {
     const key = grid.dataset.galPanel;
-    let photos = [];
-    const folder = cfg.folders && cfg.folders[key];
-    if (cfg.apiKey && folder) {
-      try { photos = await driveList(folder); } catch (e) { console.warn('Галерея: не удалось загрузить фото с Google Диска', e); }
-    }
+    const photos = await window.vitaGalleryPhotos(key);
     grid.innerHTML = '';
     photos.slice(0, per).forEach((p, k) => grid.appendChild(tile(p, k + 1)));
     grid.dataset.count = photos.length;
@@ -359,11 +365,12 @@ document.querySelectorAll('.projects').forEach(p => {
   });
 })();
 
-// Provence: календарь бронирования (занятые даты — из Google Таблицы, booking-config.js)
-(() => {
-  const cal = document.querySelector('[data-booking]');
-  if (!cal) return;
-  const cfg = window.BOOKING_CONFIG || {};
+// Календари бронирования Provence и Leckoff (даты — из Google Таблиц, booking-config.js)
+document.querySelectorAll('[data-booking]').forEach(cal => {
+  const all = window.BOOKING_CONFIG || {};
+  const place = cal.dataset.booking || 'provence';
+  const cfg = all[place] || (place === 'provence' && all.sheetCsvUrl ? all : {});
+  const box = cal.closest('.modal__box') || document;
   const MONTHS = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
   const MONTHS_GEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
   const DAYS = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
@@ -373,7 +380,7 @@ document.querySelectorAll('.projects').forEach(p => {
   let busy = {};            // 'YYYY-MM-DD' -> {status, note}
   let loaded = false;
   const key = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  const $ = s => document.querySelector(s);
+  const $ = s => box.querySelector(s);
 
   const parseCSV = text => {
     const rows = []; let row = [], cell = '', q = false;
@@ -410,6 +417,8 @@ document.querySelectorAll('.projects').forEach(p => {
       if (date < today) { b.classList.add('is-past'); b.disabled = true; }
       else if (info && info.status === 'busy') { b.classList.add('is-busy'); b.disabled = true; b.title = 'Занято'; }
       else if (info && info.status === 'hold') { b.classList.add('is-hold'); b.title = 'Уточняйте'; }
+      else if (info && info.status === 'main') { b.classList.add('is-part'); b.title = 'Основной зал занят — возможна гостиная'; }
+      else if (info && info.status === 'living') { b.classList.add('is-part'); b.title = 'Гостиная занята — возможен основной зал'; }
       else b.classList.add('is-free');
       if (+date === +today) b.classList.add('is-today');
       days.appendChild(b);
@@ -427,13 +436,17 @@ document.querySelectorAll('.projects').forEach(p => {
     const human = `${d} ${MONTHS_GEN[m - 1]} ${y}`;
     const info = busy[btn.dataset.date];
     $('.bk__date').textContent = `${human}, ${DAYS[date.getDay()]}`;
-    $('.bk__note').textContent = info && info.status === 'hold'
-      ? 'На эту дату есть предварительная бронь — позвоните, подскажем.' + (info.note ? ' ' + info.note : '')
-      : (loaded ? 'Дата свободна' + (info && info.note ? ' · ' + info.note : '') : 'Уточним наличие по телефону');
+    const extra = info && info.note ? ' ' + info.note : '';
+    const st = info && info.status;
+    $('.bk__note').textContent =
+        st === 'hold'   ? 'На эту дату есть предварительная бронь — позвоните, подскажем.' + extra
+      : st === 'main'   ? 'Основной зал занят. Возможно бронирование гостиной до 16 гостей — уточните по телефону.' + extra
+      : st === 'living' ? 'Гостиная занята. Возможен основной зал без закрытия заведения — уточните по телефону.' + extra
+      : (loaded ? 'Дата свободна' + (extra ? ' ·' + extra : '') : 'Уточним наличие по телефону');
     const text = encodeURIComponent(`Здравствуйте! Хочу забронировать банкетный зал Provence на ${human}.`);
-    const wa = document.querySelector('[data-bk-wa]');
+    const wa = box.querySelector('[data-bk-wa]');
     if (wa && cfg.whatsapp) wa.href = `https://wa.me/${cfg.whatsapp}?text=${text}`;
-    document.querySelector('.bk__picked').classList.add('is-set');
+    box.querySelector('.bk__picked').classList.add('is-set');
   };
 
   cal.addEventListener('click', e => {
@@ -453,7 +466,10 @@ document.querySelectorAll('.projects').forEach(p => {
         parseCSV(text).slice(1).forEach(([d, s, note]) => {
           const date = parseDate(d); if (!date) return;
           const st = (s || '').trim().toLowerCase();
-          const status = st.startsWith('занят') ? 'busy' : st.startsWith('предвар') ? 'hold' : 'free';
+          const status = (st.startsWith('занят') || st.startsWith('полн')) ? 'busy'
+            : st.startsWith('предвар') ? 'hold'
+            : st.startsWith('основ') ? 'main'
+            : st.startsWith('гост') ? 'living' : 'free';
           busy[key(date)] = { status, note: (note || '').trim() };
         });
         loaded = true; status.textContent = ''; render();
@@ -462,7 +478,7 @@ document.querySelectorAll('.projects').forEach(p => {
   } else {
     status.textContent = 'Календарь обновляется — точную дату подтвердим по телефону.';
   }
-})();
+});
 
 // Консалтинг: убрать подпись «Фото», когда фото загружено
 document.querySelectorAll('.cs-photo').forEach(el => {
@@ -504,3 +520,46 @@ document.addEventListener('click', e => {
   };
   set(); window.addEventListener('resize', set); window.addEventListener('scroll', () => requestAnimationFrame(set), { passive: true });
 })();
+
+// Слайдер на первом экране Leckoff и Provence: фото из галереи (Google Диск), иначе — с сайта
+document.querySelectorAll('[data-hero-slider]').forEach(async box => {
+  const track = box.querySelector('.hs__track');
+  const dotsBox = box.querySelector('.hs__dots');
+  const MAX = 10, DELAY = 6000;
+  let cur = 0, timer;
+  const build = () => {
+    const slides = [...track.children];
+    dotsBox.innerHTML = '';
+    slides.forEach((_, i) => {
+      const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Фото ' + (i + 1));
+      d.addEventListener('click', () => { go(i); restart(); }); dotsBox.appendChild(d);
+    });
+    box.classList.toggle('hs--single', slides.length < 2);
+    go(0);
+  };
+  const go = i => {
+    const slides = [...track.children]; if (!slides.length) return;
+    cur = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle('is-active', k === cur));
+    [...dotsBox.children].forEach((d, k) => d.classList.toggle('is-active', k === cur));
+    const next = slides[(cur + 1) % slides.length].querySelector('img'); if (next) next.loading = 'eager';
+  };
+  const restart = () => { clearInterval(timer); timer = setInterval(() => { if (!document.hidden) go(cur + 1); }, DELAY); };
+  box.querySelector('.hs__arrow--prev').addEventListener('click', () => { go(cur - 1); restart(); });
+  box.querySelector('.hs__arrow--next').addEventListener('click', () => { go(cur + 1); restart(); });
+  let x0 = null;
+  box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); restart(); } x0 = null; });
+  build(); restart();
+  if (window.vitaGalleryPhotos) {
+    const lists = await Promise.all(box.dataset.heroSlider.split(',').map(k => window.vitaGalleryPhotos(k.trim())));
+    // чередуем фото из нескольких папок: основной зал, гостиная, основной зал…
+    const photos = [];
+    for (let i = 0; photos.length < 40 && lists.some(l => i < l.length); i++) lists.forEach(l => { if (l[i]) photos.push(l[i]); });
+    if (photos.length) {
+      track.innerHTML = photos.slice(0, MAX).map((p, i) =>
+        `<div class="hs__slide" style="--img: url('${p.full}')"><img src="${p.full}" alt="" loading="${i < 2 ? 'eager' : 'lazy'}"></div>`).join('');
+      build(); restart();
+    }
+  }
+});

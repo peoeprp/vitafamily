@@ -2,7 +2,8 @@
    ГАЛЕРЕИ С GOOGLE ДИСКА
    Фото в галереях берутся из папок на Google Диске: положили новое фото
    в папку — оно само появилось на сайте (новые сверху).
-   Пока ключ или папка не указаны, показываются фото из папки img/ сайта.
+   Те же фото листаются в слайдере на первом экране страницы.
+   Пока ключ или папка не указаны, в слайдере показываются фото из папки img/ сайта, а галерея скрыта.
 
    1. apiKey — ключ Google API (как получить — в инструкции от разработчика).
    2. ID папки — часть ссылки на папку после /folders/
@@ -12,8 +13,8 @@
 window.GALLERY_CONFIG = {
   apiKey: 'AIzaSyDI35gA1ahdto1x_9cMQ5bvfZXffycElSw',
   folders: {
-    'lk-living': '',   // Leckoff — Гостиная
-    'lk-main':   '',   // Leckoff — Основной зал
+    'lk-main':   '1Qy7JGT1XV3Ej4Nzz69_5NnPgY7guhp_i',   // Leckoff — Основной зал
+    'lk-living': '18vJRJSL_j1N_hnLVZoXxtmhSnnDDA_1P',   // Leckoff — Гостиная
     'pv-all':    '1V971Z6aBttVdM5XgsCq6DetG3mb1Ke9Z',   // Provence — зал
     'bz-all':    ''    // Bazar
   },
