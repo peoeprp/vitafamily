@@ -194,7 +194,7 @@ img { max-width: 100%; display: block; }
 .section--dark .muted { color: var(--on-dark-muted); }
 .eyebrow { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
 .section--dark .eyebrow { color: var(--accent-on-dark); }
-.h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.5vw, 58px); line-height: 1.1; margin-bottom: 28px; text-transform: uppercase; letter-spacing: .03em; }
+.h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 4.5vw, 58px); line-height: 1.1; margin-bottom: 28px; text-transform: uppercase; letter-spacing: .03em; }
 .muted { color: var(--muted); }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
 .split--rev .split__media { order: 2; }
@@ -276,7 +276,7 @@ img { max-width: 100%; display: block; }
 }
 .package__body { padding: 64px 56px; display: flex; flex-direction: column; justify-content: center; }
 .package__body .eyebrow { color: var(--accent-on-dark); }
-.package__title { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4vw, 54px); line-height: 1.05; text-transform: uppercase; }
+.package__title { font-family: var(--serif); font-weight: 300; font-size: clamp(28px, 4vw, 54px); line-height: 1.05; text-transform: uppercase; }
 .package__lead { margin: 18px 0 26px; color: var(--on-dark-muted); }
 .package__list { list-style: none; display: grid; gap: 12px; margin-bottom: 32px; }
 .package__list li { position: relative; padding-left: 28px; }
@@ -294,7 +294,7 @@ img { max-width: 100%; display: block; }
 .format__media { aspect-ratio: 16 / 10; background: var(--img) center / cover no-repeat; }
 .format__body { padding: 32px 32px 36px; display: flex; flex-direction: column; flex: 1; }
 .format__tag { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
-.format__title { font-family: var(--serif); font-weight: 400; font-size: 44px; text-transform: uppercase; margin: 8px 0 12px; }
+.format__title { font-family: var(--serif); font-weight: 300; font-size: 44px; text-transform: uppercase; margin: 8px 0 12px; }
 .format__body .btn { margin-top: auto; align-self: flex-start; }
 .format__body .muted { margin-bottom: 28px; }
 .format.is-active .btn { background: var(--ink); color: #fff; }
@@ -1058,7 +1058,7 @@ img { max-width: 100%; display: block; }
 .vh__info { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; }
 .vh__info b { display: block; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; color: var(--muted); margin-bottom: 4px; }
 .vh__info a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
-.vh .lk-logo--line { font-size: clamp(54px, 6.4vw, 104px); }
+.vh .lk-logo--line { font-size: clamp(34px, 6.4vw, 104px); }
 .pv-kicker { font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
 .pv-title { display: flex; align-items: center; gap: 12px; font-weight: 400; font-size: clamp(54px, 6.4vw, 104px); line-height: 1; letter-spacing: .04em; white-space: nowrap; }
 .pv-title .vh__sprig { width: clamp(28px, 2.6vw, 40px); flex: none; transform: rotate(-14deg); }
@@ -1291,3 +1291,21 @@ img { max-width: 100%; display: block; }
 .bk__day.is-part { color: var(--ink); }
 .bk__day.is-picked, .bk__day.is-picked:hover, .theme-leckoff .bk__day.is-picked { background: var(--ink) !important; color: #fff !important; }
 .vh__actions .btn, .vh .hero__actions .btn { display: flex; align-items: center; justify-content: center; }
+
+/* Логотип заведения в шапке */
+.logo--brand { display: inline-flex; align-items: center; gap: 14px; text-transform: none; letter-spacing: 0; }
+.logo__img { display: block; height: 40px; width: auto; }
+.logo__text { font-size: 24px; letter-spacing: .06em; }
+.logo__since { padding-left: 14px; border-left: 1px solid var(--line); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.header.scrolled .logo__img { height: 34px; }
+@media (max-width: 900px) {
+  .logo--brand { gap: 10px; }
+  .logo__img { height: 30px; }
+  .logo__since { padding-left: 10px; font-size: 9px; letter-spacing: .16em; }
+}
+.logo__img[hidden], .logo__text[hidden] { display: none !important; }
+.projects__btn { white-space: nowrap; }
+@media (max-width: 900px) {
+  .logo__text { font-size: 20px; }
+  .projects__btn { padding: 8px 10px; font-size: 10px; letter-spacing: .1em; }
+}
