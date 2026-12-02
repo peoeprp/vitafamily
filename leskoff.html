@@ -25,27 +25,19 @@
   </div>
 
   <header class="header">
-    <a href="index.html" class="logo">vita family</a>
-    <nav class="nav">
-      <div class="projects">
-        <button class="projects__btn" aria-expanded="false" aria-haspopup="true">Все проекты <i aria-hidden="true">▾</i></button>
-        <div class="projects__menu">
-          <a href="index.html">Главная</a>
-          <a href="leskoff.html">Leckoff · кафе</a>
-          <a href="provence.html">Provence · банкетный зал</a>
-          <a href="bazar.html">Bazar · стритфуд</a>
-          <a href="consulting.html">Бизнес-консалтинг</a>
-        </div>
-      </div>
-    </nav>
+    <a href="leskoff.html" class="logo logo--brand" aria-label="Leckoff — на начало страницы">
+      <img class="logo__img" src="img/logoleskoff.svg" alt="Leckoff" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+      <span class="logo__text" hidden>ЛЕСKOFF</span>
+      <span class="logo__since">since 2020</span>
+    </a>
   </header>
 
   <!-- HERO: текст и контакты слева, фото справа на весь экран -->
   <section class="vh vh--leckoff">
     <div class="vh__text">
-      <div class="lk-kicker">кафе · СПб, ул. Фурштатская, 50</div>
+      <div class="lk-kicker"> еда • вино • мероприятия</div>
       <h1 class="lk-logo lk-logo--line">ЛЕС<span>KOFF</span></h1>
-      <p class="vh__lead">Тихое место на Фурштатской, где завтракают весь день, едят римскую пиццу и греются брусничным чаем.</p>
+      <p class="vh__lead">Кафе, где начинаются истории.</p>
       <div class="hero__actions">
         <a href="#menu" class="btn btn--fill">Меню</a>
         <a href="#banquet" class="btn btn--dark">Банкет</a>
@@ -53,7 +45,9 @@
         <a href="#" class="btn btn--dark vh__date-btn" data-open="datesModal">Свободные даты</a>
       </div>
       <div class="vh__info">
-        <div><b>Для праздников</b>Два банкетных зала: гостиная до 16 гостей и основной зал до 60</div>
+        <div><b>Для праздников</b>Два банкетных зала: гостиная до 16 гостей и основной зал до 60 гостей</div>
+        <div><b>Адрес</b> Санкт-Петербург, <br>ул. Фурштатская, 50<br> м. Чернышевская</div>
+        <div><b>Время работы</b> Ежедневно с 10:00 до 22:00</div>
         <div><b>Телефон</b><a href="tel:+79218066517">+7 (921) 806-65-17</a></div>
       </div>
     </div>
@@ -74,7 +68,6 @@
   <!-- Якорное подменю -->
   <nav class="subnav">
     <ul>
-      <li><a href="#about">О кафе</a></li>
       <li><a href="#menu">Меню</a></li>
       <li><a href="#private">Ваше мероприятие</a></li>
       <li><a href="#gallery">Галерея</a></li>
@@ -82,29 +75,15 @@
     </ul>
   </nav>
 
-  <!-- О КАФЕ -->
-  <section id="about" class="section">
-    <div class="container lk-about reveal">
-      <div>
-        <div class="eyebrow">О кафе</div>
-        <h2 class="h2">Лес<br>в центре города</h2>
-      </div>
-      <div class="lk-about__text">
-        <p>Leckoff — небольшое кафе на Фурштатской, одной из самых зелёных улиц Петербурга. Тёплое дерево, живые цветы, свечи и мягкий свет — сюда приходят позавтракать без спешки, встретиться с друзьями или отметить праздник в узком кругу.</p>
-        <p>Готовит та же команда шефа, что и банкетный ресторан Provence: понятная домашняя кухня в аккуратной подаче — от сырников и шакшуки до утиной ножки с грушей.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- МЕНЮ -->
   <section id="menu" class="section">
     <div class="container split reveal">
-      <div class="split__media lk-arch-media" style="--img: url('img/leskoff/menu-food.jpg'), linear-gradient(135deg,#6b4a33,#26140C)"></div>
       <div class="text">
-        <div class="eyebrow">Кухня</div>
+        <div class="eyebrow"> еда • вино</div>
         <h2 class="h2">Меню</h2>
         <p class="muted">Завтраки подаём весь день: конструктор из омлета, яичницы или скрэмбла с любимыми топпингами, сырники, каши, шакшука и русский завтрак на двоих с щучьей икрой.</p>
         <p class="muted">А ещё — римская пицца на хрустящем тесте, супы, паста, салаты и горячее: от борща с белорусским салом до утиной ножки с грушей. В баре — фирменный кофе, авторский чай, домашние лимонады, вино и настойки.</p>
+        <p class="muted">Авторское банкетное и фуршетное меню</p>
         <div class="menu-btns">
           <a href="#" class="btn btn--fill" data-open="menuModal">Основное меню</a>
           <a href="#" class="btn btn--dark" data-open="banquetMenu">Банкет</a>
@@ -117,8 +96,7 @@
   <!-- ВАШЕ МЕРОПРИЯТИЕ -->
   <section id="private" class="section">
     <div class="container">
-      <div class="eyebrow reveal">Для праздников</div>
-      <h2 class="h2 reveal">Ваше мероприятие</h2>
+      <div class="eyebrow reveal">мероприятия</div>
 
       <!-- Акцент: пакетное предложение -->
       <div class="package reveal">
