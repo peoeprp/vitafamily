@@ -3,14 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>vita family — рестораны Санкт-Петербурга</title>
-  <meta name="description" content="Семья заведений vita family в Петербурге: кафе Leckoff на Фурштатской, банкетный ресторан Provence, стритфуд Bazar и бизнес-консалтинг для рестораторов.">
+  <title>vita family — кафе, банкетный ресторан и стритфуд в Петербурге</title>
+  <meta name="description" content="Семья заведений vita family в Санкт-Петербурге: кафе Leckoff на Фурштатской, банкетный ресторан Provence, стритфуд Bazar и бизнес-консалтинг для рестораторов.">
+  <link rel="canonical" href="https://peoeprp.github.io/vitafamily/">
+  <link rel="icon" type="image/png" sizes="48x48" href="img/icons/vita-48.png">
+  <link rel="apple-touch-icon" href="img/icons/vita-180.png">
+  <meta name="theme-color" content="#FCFAF6">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="vita family">
-  <meta property="og:title" content="vita family — рестораны Санкт-Петербурга">
-  <meta property="og:description" content="Семья заведений vita family в Петербурге: кафе Leckoff на Фурштатской, банкетный ресторан Provence, стритфуд Bazar и бизнес-консалтинг для рестораторов.">
+  <meta property="og:title" content="vita family — кафе, банкетный ресторан и стритфуд в Петербурге">
+  <meta property="og:description" content="Семья заведений vita family в Санкт-Петербурге: кафе Leckoff на Фурштатской, банкетный ресторан Provence, стритфуд Bazar и бизнес-консалтинг для рестораторов.">
   <meta property="og:url" content="https://peoeprp.github.io/vitafamily/">
-  <meta property="og:image" content="https://peoeprp.github.io/vitafamily/img/leskoff/tile.jpg">
+  <meta property="og:image" content="https://peoeprp.github.io/vitafamily/img/og/index.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
@@ -25,16 +33,16 @@
   </div>
 
   <header class="header">
-    <a href="index.html" class="logo">vita family</a>
+    <a href="./" class="logo">vita family</a>
     <nav class="nav">
       <div class="projects">
         <button class="projects__btn" aria-expanded="false" aria-haspopup="true">Все проекты <i aria-hidden="true">▾</i></button>
         <div class="projects__menu">
-          <a href="index.html">Главная</a>
-          <a href="leskoff.html">Leckoff · кафе</a>
-          <a href="provence.html">Provence · банкетный зал</a>
-          <a href="bazar.html">Bazar · стритфуд</a>
-          <a href="consulting.html">Бизнес-консалтинг</a>
+          <a href="./">Главная</a>
+          <a href="leckoff">Leckoff · кафе</a>
+          <a href="provence">Provence · банкетный зал</a>
+          <a href="bazar">Bazar · стритфуд</a>
+          <a href="consulting">Бизнес-консалтинг</a>
         </div>
       </div>
     </nav>
@@ -42,7 +50,7 @@
 
   <!-- ВСЕ ПРОЕКТЫ: карточки (компьютер) / строки (телефон) -->
   <main id="restaurants" class="cards">
-    <a href="leskoff.html" class="card">
+    <a href="leckoff" class="card">
       <div class="card__bg" style="--img: url('img/leskoff/card.webp'), linear-gradient(135deg,#6b4a33,#26140C); --pos: 50% 45%"></div>
       <div class="card__body">
         <span class="card__cat">кафе · с 2020</span>
@@ -51,7 +59,7 @@
         <span class="card__go">Перейти →</span>
       </div>
     </a>
-    <a href="provence.html" class="card">
+    <a href="provence" class="card">
       <div class="card__bg" style="--img: url('img/provence/card.webp'), linear-gradient(135deg,#b9a6d3,#7A5C9E); --pos: 50% 40%"></div>
       <div class="card__body">
         <span class="card__cat">банкетный ресторан · с 2013</span>
@@ -60,8 +68,8 @@
         <span class="card__go">Перейти →</span>
       </div>
     </a>
-    <a href="bazar.html" class="card card--bazar">
-      <div class="card__bg" style="--img: repeating-linear-gradient(0deg, rgba(255,255,255,.35) 0 1px, transparent 1px 90px), repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 1px, transparent 1px 90px), linear-gradient(#C71B0F, #C71B0F)"></div>
+    <a href="bazar" class="card card--bazar">
+      <div class="card__bg" style="--img: url('img/bazar/entrance.webp'), linear-gradient(#C71B0F, #C71B0F); --pos: 50% 55%"></div>
       <div class="card__body">
         <span class="card__cat">стритфуд · с 2020</span>
         <h2 class="card__name card__name--brush">BAZAR</h2>
@@ -69,7 +77,7 @@
         <span class="card__go">Перейти →</span>
       </div>
     </a>
-    <a href="consulting.html" class="card card--consult">
+    <a href="consulting" class="card card--consult">
       <div class="card__bg" style="--img: url('img/consulting/vitalika.webp'), linear-gradient(160deg,#4a3428,#26140C); --pos: 50% 20%"></div>
       <div class="card__body">
         <span class="card__cat">бизнес-консалтинг</span>
@@ -99,7 +107,7 @@
     <div class="container">
       <div class="footer__grid footer__grid--4">
         <div>
-          <h4><a href="leskoff.html" class="footer__title">Leckoff <span>→</span></a></h4>
+          <h4><a href="leckoff" class="footer__title">Leckoff <span>→</span></a></h4>
           <p>Кафе · Санкт-Петербург</p>
           <p>ул. Фурштатская, 50</p>
           <p class="footer__phone"><a href="tel:+79218066517">+7 (921) 806-65-17</a></p>
@@ -107,7 +115,7 @@
           <p><a href="https://instagram.com/cafe_leskoff" target="_blank" rel="noopener">@cafe_leskoff<sup>*</sup></a></p>
         </div>
         <div>
-          <h4><a href="provence.html" class="footer__title">Provence <span>→</span></a></h4>
+          <h4><a href="provence" class="footer__title">Provence <span>→</span></a></h4>
           <p>Банкетный ресторан · Санкт-Петербург</p>
           <p>ул. Моисеенко, 8/1</p>
           <p class="footer__phone"><a href="tel:+79219547503">+7 (921) 954-75-03</a></p>
@@ -115,7 +123,7 @@
           <p><a href="https://instagram.com/banketniy_zal" target="_blank" rel="noopener">@banketniy_zal<sup>*</sup></a></p>
         </div>
         <div>
-          <h4><a href="bazar.html" class="footer__title">Bazar <span>→</span></a></h4>
+          <h4><a href="bazar" class="footer__title">Bazar <span>→</span></a></h4>
           <p>Стритфуд · Санкт-Петербург</p>
           <p>Дегтярный пер., 1/8</p>
           <p><a href="https://instagram.com/bazar.piter" target="_blank" rel="noopener">@bazar.piter<sup>*</sup></a></p>
@@ -134,15 +142,15 @@
       </div>
       <div class="footer__bottom">
         <span>© 2026 · ООО «АЛЬТИС», ИНН 7838393377, ОГРН 1077847645105 · ИП Ковалева Виталика Владимировна, ИНН 780160605195, ОГРНИП 315784700178145</span>
-        <a href="consulting.html">Бизнес-консалтинг</a>
-        <a href="privacy.html">Политика конфиденциальности</a>
+        <a href="consulting">Бизнес-консалтинг</a>
+        <a href="privacy">Политика конфиденциальности</a>
       </div>
       <p class="footer__note">* Instagram принадлежит компании Meta, деятельность которой признана экстремистской и запрещена на территории РФ.</p>
     </div>
   </footer>
 
   <div class="cookie">
-    <span>Сайт использует сторонние сервисы (карты, шрифты, фотогалерею), которые получают технические данные вашего браузера. Подробнее — в <a href="privacy.html">политике конфиденциальности</a>.</span>
+    <span>Сайт использует сторонние сервисы (карты, шрифты, фотогалерею), которые получают технические данные вашего браузера. Подробнее — в <a href="privacy">политике конфиденциальности</a>.</span>
     <button class="btn btn--dark">Понятно</button>
   </div>
 

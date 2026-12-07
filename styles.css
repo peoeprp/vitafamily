@@ -1370,3 +1370,23 @@ img { max-width: 100%; display: block; }
 /* Консалтинг: фото Виталики в правой колонке, как слайдер на других страницах (3:4) */
 .vh--consult .vh__media.cs-photo { height: 100vh; min-height: 0; aspect-ratio: 3 / 4; max-width: 56vw; }
 @media (max-width: 900px) { .vh--consult .vh__media.cs-photo { height: auto; width: 100%; max-width: none; aspect-ratio: 3 / 4; } }
+
+/* Логотипы Provence и Bazar в шапке (у Provence логотип почти квадратный — делаем выше) */
+.logo--provence .logo__img, .header.scrolled .logo--provence .logo__img { height: 62px; }
+.logo--bazar .logo__img, .header.scrolled .logo--bazar .logo__img { height: 46px; }
+@media (max-width: 900px) {
+  .logo--provence .logo__img, .header.scrolled .logo--provence .logo__img { height: 46px; }
+  .logo--bazar .logo__img, .header.scrolled .logo--bazar .logo__img { height: 34px; }
+}
+
+/* Главная: светлый, почти белый фон */
+.index-page { --bg: #FCFAF6; }
+.card--bazar::after { background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,.05) 62%); }
+@media (max-width: 900px) { .card--bazar::after { background: linear-gradient(to right, rgba(0,0,0,.66), rgba(0,0,0,.12)); } }
+
+/* Bazar: красный логотип на белой шапке, чтобы не терялся на красном фоне */
+.theme-bazar .header, .theme-bazar .header.scrolled { background: #fff; color: #1a1a1a; box-shadow: 0 2px 0 #000; }
+.theme-bazar .logo__since { color: #1a1a1a; opacity: .75; }
+
+/* Политика: длинный заголовок не переносится по слогам на телефоне */
+@media (max-width: 600px) { .legal .h2 { font-size: 22px; letter-spacing: 0; hyphens: none; overflow-wrap: normal; word-break: normal; } }

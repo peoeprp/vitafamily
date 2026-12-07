@@ -1,7 +1,7 @@
 // Прелоадер «vita family»: скрываем после загрузки страницы (минимум ~1.6 с, чтобы анимация успела проиграться)
 (() => {
   const pl = document.querySelector('.preloader');
-  if (!pl) return;
+  if (!pl) { document.documentElement.classList.remove('is-loading'); return; }
   const started = performance.now();
   const hide = () => {
     const wait = Math.max(0, 1600 - (performance.now() - started));

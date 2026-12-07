@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://peoeprp.github.io/vitafamily/sitemap.xml
