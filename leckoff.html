@@ -59,13 +59,21 @@
         <div><b>Телефон</b><a href="tel:+79218066517">+7 (921) 806-65-17</a></div>
       </div>
     </div>
-    <div class="vh__media hs" data-hero-slider="lk-main,lk-living" style="--grad: linear-gradient(135deg,#6b4a33,#26140C)">
+    <!-- Слайдер: фото лежат в img/leskoff/slider/. data-interval — время перелистывания в миллисекундах (4000 = 4 секунды) -->
+    <div class="vh__media hs" data-hero-slider="" data-interval="4000" style="--grad: linear-gradient(135deg,#6b4a33,#26140C)">
       <div class="hs__track">
-        <div class="hs__slide is-active" style="--img: url('img/leskoff/hero-table.jpg')"><img src="img/leskoff/hero-table.jpg" alt="" loading="eager"></div>
-        <div class="hs__slide" style="--img: url('img/leskoff/tile.jpg')"><img src="img/leskoff/tile.jpg" alt="" loading="lazy"></div>
-        <div class="hs__slide" style="--img: url('img/leskoff/news-banquet.jpg')"><img src="img/leskoff/news-banquet.jpg" alt="" loading="lazy"></div>
-        <div class="hs__slide" style="--img: url('img/leskoff/interior.jpg')"><img src="img/leskoff/interior.jpg" alt="" loading="lazy"></div>
-        <div class="hs__slide" style="--img: url('img/leskoff/wedding-2.jpg')"><img src="img/leskoff/wedding-2.jpg" alt="" loading="lazy"></div>
+        <div class="hs__slide is-active" style="--img: url('img/leskoff/slider/01.webp')"><img src="img/leskoff/slider/01.webp" alt="Банкетный стол с розовыми свечами и цветами" loading="eager"></div>
+        <div class="hs__slide" style="--img: url('img/leskoff/slider/02.webp')"><img src="img/leskoff/slider/02.webp" alt="Гостиная за бархатными шторами" loading="eager"></div>
+        <div class="hs__slide" style="--img: url('img/leskoff/slider/03.webp')"><img src="img/leskoff/slider/03.webp" alt="Банкет в гостиной под хрустальными люстрами" loading="lazy"></div>
+        <div class="hs__slide" style="--img: url('img/leskoff/slider/04.webp')"><img src="img/leskoff/slider/04.webp" alt="Свадебный торт с зелёными бантами" loading="lazy"></div>
+        <div class="hs__slide" style="--img: url('img/leskoff/slider/05.webp')"><img src="img/leskoff/slider/05.webp" alt="Первый танец молодожёнов на банкете" loading="lazy"></div>
+        <div class="hs__slide" style="--img: url('img/leskoff/slider/06.webp')"><img src="img/leskoff/slider/06.webp" alt="Бокалы и цветы на подсвеченных полках" loading="lazy"></div>
+        <div class="hs__slide" style="--img: url('img/leskoff/slider/07.webp')"><img src="img/leskoff/slider/07.webp" alt="Банкетный стол с закусками и розовыми свечами" loading="lazy"></div>
+        <div class="hs__slide" style="--img: url('img/leskoff/slider/08.webp')"><img src="img/leskoff/slider/08.webp" alt="Летняя веранда кафе Leckoff на Фурштатской" loading="lazy"></div>
+        <div class="hs__slide" style="--img: url('img/leskoff/slider/09.webp')"><img src="img/leskoff/slider/09.webp" alt="Банкетный стол в основном зале" loading="lazy"></div>
+        <div class="hs__slide" style="--img: url('img/leskoff/slider/10.webp')"><img src="img/leskoff/slider/10.webp" alt="Сервировка с оранжевыми цветами" loading="lazy"></div>
+        <div class="hs__slide" style="--img: url('img/leskoff/slider/11.webp')"><img src="img/leskoff/slider/11.webp" alt="Первый танец молодожёнов в Leckoff" loading="lazy"></div>
+        <div class="hs__slide" style="--img: url('img/leskoff/slider/12.webp')"><img src="img/leskoff/slider/12.webp" alt="Основной зал кафе Leckoff" loading="lazy"></div>
       </div>
       <button class="hs__arrow hs__arrow--prev" type="button" aria-label="Предыдущее фото">←</button>
       <button class="hs__arrow hs__arrow--next" type="button" aria-label="Следующее фото">→</button>
@@ -213,10 +221,16 @@
       <div class="gal-tabs">
         <button class="gal-tab is-active" data-gal="lk-main">Основной зал</button>
         <button class="gal-tab" data-gal="lk-living">Гостиная</button>
+        <button class="gal-tab" data-gal="lk-events">Мероприятия</button>
+        <button class="gal-tab" data-gal="lk-food">Еда</button>
       </div>
       <div class="gal-grid is-active" data-gal-panel="lk-main">
       </div>
       <div class="gal-grid" data-gal-panel="lk-living">
+      </div>
+      <div class="gal-grid" data-gal-panel="lk-events">
+      </div>
+      <div class="gal-grid" data-gal-panel="lk-food">
       </div>
     </div>
   </section>

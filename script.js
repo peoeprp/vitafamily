@@ -525,7 +525,8 @@ document.addEventListener('click', e => {
 document.querySelectorAll('[data-hero-slider]').forEach(async box => {
   const track = box.querySelector('.hs__track');
   const dotsBox = box.querySelector('.hs__dots');
-  const MAX = 10, DELAY = 6000;
+  // время перелистывания: атрибут data-interval у слайдера в html (в миллисекундах), иначе 6 секунд
+  const MAX = 10, DELAY = +box.dataset.interval || 6000;
   let cur = 0, timer;
   const build = () => {
     const slides = [...track.children];
@@ -551,14 +552,17 @@ document.querySelectorAll('[data-hero-slider]').forEach(async box => {
   box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   box.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); restart(); } x0 = null; });
   build(); restart();
-  if (window.vitaGalleryPhotos) {
+  if (window.vitaGalleryPhotos && box.dataset.heroSlider.trim()) {
     const lists = await Promise.all(box.dataset.heroSlider.split(',').map(k => window.vitaGalleryPhotos(k.trim())));
     // чередуем фото из нескольких папок: основной зал, гостиная, основной зал…
     const photos = [];
     for (let i = 0; photos.length < 40 && lists.some(l => i < l.length); i++) lists.forEach(l => { if (l[i]) photos.push(l[i]); });
     if (photos.length) {
-      track.innerHTML = photos.slice(0, MAX).map((p, i) =>
-        `<div class="hs__slide" style="--img: url('${p.full}')"><img src="${p.full}" alt="" loading="${i < 2 ? 'eager' : 'lazy'}"></div>`).join('');
+      // фото с классом hs__slide--pin (загружены на сайт) всегда идут первыми, остальное — с Диска
+      const pinned = [...track.querySelectorAll('.hs__slide--pin')].map(el => el.outerHTML.replace(' is-active', ''));
+      const fromDrive = photos.slice(0, Math.max(MAX - pinned.length, 4)).map(p =>
+        `<div class="hs__slide" style="--img: url('${p.full}')"><img src="${p.full}" alt="" loading="lazy"></div>`);
+      track.innerHTML = pinned.concat(fromDrive).join('');
       build(); restart();
     }
   }

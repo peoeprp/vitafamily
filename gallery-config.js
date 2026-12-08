@@ -15,6 +15,8 @@ window.GALLERY_CONFIG = {
   folders: {
     'lk-main':   '1Qy7JGT1XV3Ej4Nzz69_5NnPgY7guhp_i',   // Leckoff — Основной зал
     'lk-living': '18vJRJSL_j1N_hnLVZoXxtmhSnnDDA_1P',   // Leckoff — Гостиная
+    'lk-events': '10ZDt3Ik8tl5vf21a0IxkfFcUsUEtoDye',   // Leckoff — Мероприятия
+    'lk-food':   '11PS6qm4l5aGL2Tt509HuvCul9j1L5h1v',   // Leckoff — Еда
     'pv-all':    '1V971Z6aBttVdM5XgsCq6DetG3mb1Ke9Z',   // Provence — зал
     'bz-all':    ''    // Bazar
   },
