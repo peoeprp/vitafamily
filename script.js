@@ -552,6 +552,21 @@ document.querySelectorAll('[data-hero-slider]').forEach(async box => {
   box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   box.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); restart(); } x0 = null; });
   build(); restart();
+  // Автопоиск новых фото: если у слайдера есть data-slider-dir, пробуем следующие номера
+  // после последнего (14.webp, 15.webp…) и добавляем всё, что нашлось, до первого пропуска
+  if (box.dataset.sliderDir) {
+    const dir = box.dataset.sliderDir;
+    const nums = [...track.querySelectorAll('img')].map(i => parseInt((i.getAttribute('src').match(/(\d+)\.webp$/) || [])[1], 10)).filter(n => !isNaN(n));
+    let n = (nums.length ? Math.max(...nums) : 0) + 1, added = 0;
+    const tryLoad = src => new Promise(res => { const im = new Image(); im.onload = () => res(true); im.onerror = () => res(false); im.src = src; });
+    for (let k = 0; k < 50; k++, n++) {
+      const src = dir + String(n).padStart(2, '0') + '.webp';
+      if (!(await tryLoad(src))) break;
+      track.insertAdjacentHTML('beforeend', `<div class="hs__slide" style="--img: url('${src}')"><img src="${src}" alt="Фото кафе Leckoff" loading="lazy"></div>`);
+      added++;
+    }
+    if (added) { const keep = cur; build(); go(keep); }
+  }
   if (window.vitaGalleryPhotos && box.dataset.heroSlider.trim()) {
     const lists = await Promise.all(box.dataset.heroSlider.split(',').map(k => window.vitaGalleryPhotos(k.trim())));
     // чередуем фото из нескольких папок: основной зал, гостиная, основной зал…
@@ -567,3 +582,6 @@ document.querySelectorAll('[data-hero-slider]').forEach(async box => {
     }
   }
 });
+
+// Мессенджеры без ссылки (href="#") — не прыгаем наверх страницы
+document.querySelectorAll('.socials a.is-todo').forEach(a => a.addEventListener('click', e => e.preventDefault()));

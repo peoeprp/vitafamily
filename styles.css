@@ -144,9 +144,8 @@ img { max-width: 100%; display: block; }
 .preloader.is-done { transform: translateY(-100%); }
 .is-loading body { overflow: hidden; }
 .preloader__inner { display: flex; flex-direction: column; align-items: center; gap: 22px; }
-.preloader__word { display: flex; overflow: hidden; font-family: "Involve", "Montserrat", Arial, sans-serif; font-weight: 400;
-  font-size: clamp(36px, 6vw, 72px); letter-spacing: .08em; text-transform: lowercase; line-height: 1.15; }
-.preloader__word span { display: inline-block; transform: translateY(110%); opacity: 0;
+.preloader__word { display: block; height: clamp(38px, 6.4vw, 76px); width: auto; overflow: hidden; color: var(--ink); }
+.preloader__word path { transform-box: view-box; transform: translateY(110%); opacity: 0;
   animation: pl-letter .7s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 55ms + 150ms); }
 .preloader__line { width: min(220px, 50vw); height: 1px; background: var(--line); position: relative; overflow: hidden; }
 .preloader__line i { position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: left;
@@ -155,7 +154,7 @@ img { max-width: 100%; display: block; }
 @keyframes pl-line { to { transform: scaleX(1); } }
 @keyframes preloader-failsafe { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) {
-  .preloader__word span, .preloader__line i { animation-duration: .01ms; animation-delay: 0s; }
+  .preloader__word path, .preloader__line i { animation-duration: .01ms; animation-delay: 0s; }
 }
 
 /* ===== Страница ресторана: hero ===== */
@@ -1390,3 +1389,30 @@ img { max-width: 100%; display: block; }
 
 /* Политика: длинный заголовок не переносится по слогам на телефоне */
 @media (max-width: 600px) { .legal .h2 { font-size: 22px; letter-spacing: 0; hyphens: none; overflow-wrap: normal; word-break: normal; } }
+
+/* Leckoff: подпись под логотипом — длинная на компьютере, короткая на узких экранах */
+.vh__tagline .tl-short { display: none; }
+@media (max-width: 520px) { .vh__tagline .tl-long { display: none; } .vh__tagline .tl-short { display: inline; } }
+.vh__info .muted-s { color: var(--muted); font-size: 13px; }
+
+/* Иконки мессенджеров под телефоном */
+.socials { display: flex; gap: 10px; margin-top: 12px; }
+.socials a { display: block; width: 34px; height: 34px; text-decoration: none; transition: transform .2s, opacity .2s; }
+.socials a:hover { transform: translateY(-2px); }
+.socials img { width: 100%; height: 100%; display: block; }
+
+/* Кнопки меню: три одинаковые по ширине */
+.menu-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 720px; }
+.menu-btns .btn { text-align: center; padding-left: 10px; padding-right: 10px; white-space: nowrap; }
+@media (max-width: 900px) {
+  .menu-btns { grid-template-columns: 1fr; max-width: none; }
+  .menu-btns .btn { padding: 15px 10px; font-size: 12px; letter-spacing: .2em; }
+}
+.nowrap { white-space: nowrap; }
+
+/* Время работы и Телефон: одинаковая высота колонок, «(далее — продление)» и иконки выровнены по нижнему краю */
+.vh__info .vh__cell { display: flex; flex-direction: column; align-items: flex-start; }
+.vh__info .vh__cell .muted-s, .vh__info .vh__cell .socials { margin-top: auto; padding-top: 8px; }
+.vh__info .vh__cell .muted-s { line-height: 24px; }
+.socials { gap: 8px; }
+.socials a { width: 24px; height: 24px; }
