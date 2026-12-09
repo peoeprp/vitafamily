@@ -1416,3 +1416,46 @@ img { max-width: 100%; display: block; }
 .vh__info .vh__cell .muted-s { line-height: 24px; }
 .socials { gap: 8px; }
 .socials a { width: 24px; height: 24px; }
+
+/* Плашка «Выгода» на пакетном предложении: бежевая с коричневым текстом */
+.package__badge, .theme-leckoff .package__badge { background: var(--on-dark, #FFF3DF); color: var(--ink); }
+
+/* Заголовки в попапах — с заглавной буквы, а не капслоком */
+.modal .h2 { text-transform: none; letter-spacing: 0; }
+.modal .menu-sub { text-transform: none; }
+
+/* «Праздник на 20 гостей» одного размера на обложке и в попапе */
+.package__title, #packageModal .h2 { font-size: clamp(28px, 4vw, 54px); line-height: 1.05; text-transform: none; letter-spacing: 0; }
+
+/* «Или соберите праздник сами…» — меньше, на телефоне в две строки */
+.formats__q { font-size: clamp(20px, 2.6vw, 32px); }
+@media (max-width: 600px) { .formats__q { font-size: 19px; line-height: 1.35; padding: 0 4px; } }
+
+/* ===== Leckoff: единый стиль крупных заголовков =====
+   ЛЕСKOFF, МЕНЮ, ПРАЗДНИК НА 20 ГОСТЕЙ, БАНКЕТ, ФУРШЕТ, ГАЛЕРЕЯ — один шрифт, размер и толщина.
+   Чтобы поменять размер всех сразу — правьте --lk-title. */
+.theme-leckoff { --lk-title: clamp(34px, 4.5vw, 58px); }
+.theme-leckoff .lk-logo.lk-logo--line,
+.theme-leckoff .section .h2,
+.theme-leckoff .package__title,
+.theme-leckoff #packageModal .h2,
+.theme-leckoff .format__title {
+  font-family: var(--serif); font-weight: 300; font-size: var(--lk-title);
+  line-height: 1.1; letter-spacing: .03em; text-transform: uppercase;
+}
+.theme-leckoff .format__title { margin: 8px 0 12px; }
+
+/* ===== iPhone 17 Air (экран 420 px) =====
+   Правила здесь действуют только на iPhone Air и телефонах той же ширины (416–424 px).
+   Перенос строки только для этого экрана: вставьте в текст <br class="br-air">.
+   На остальных экранах такой перенос не сработает. */
+br.br-air { display: none; }
+@media (min-width: 416px) and (max-width: 424px) {
+  br.br-air { display: inline; }
+  /* сюда можно добавлять свои правки для iPhone Air */
+}
+
+/* Первый экран Leckoff: в каждой строке колонки выровнены по нижней границе текста */
+.theme-leckoff .vh__info > div { display: flex; flex-direction: column; align-items: flex-start; }
+.theme-leckoff .vh__info > div > b { margin-bottom: auto; padding-bottom: 4px; }
+.theme-leckoff .vh__info .vh__cell .muted-s, .theme-leckoff .vh__info .vh__cell .socials { margin-top: 0; }
