@@ -1538,3 +1538,7 @@ br.br-air { display: none; }
 
 /* Плашка «Условия проведения» — на таком же расстоянии от карточек, как остальные блоки */
 .theme-leckoff .terms { margin-top: var(--lk-gap) !important; }
+
+/* Банкет / Фуршет: «на персону» справа от цены, по нижней линии — на всех экранах */
+.format__price { display: flex; align-items: baseline; gap: 6px; flex-wrap: nowrap; white-space: nowrap; }
+.format__price span { white-space: nowrap; }
