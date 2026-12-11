@@ -1068,10 +1068,10 @@ img { max-width: 100%; display: block; }
 /* «Все проекты» читается поверх фото */
 .projects__btn { padding: 9px 16px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); }
 
-/* Секции встают ровно при прокрутке (компьютер) */
+/* Прокрутка свободная: секции не «прилипают» к краю экрана.
+   scroll-padding оставлен, чтобы якоря из подменю не прятали заголовок под шапкой. */
 @media (min-width: 901px) {
-  html { scroll-snap-type: y proximity; scroll-padding-top: 108px; }
-  main > section, body > section, .vh, .footer, .bz-hero, .bz-offer { scroll-snap-align: start; }
+  html { scroll-padding-top: 108px; }
 }
 
 /* Галерея: окно «Все фото» */
@@ -1491,3 +1491,50 @@ br.br-air { display: none; }
 
 /* Условия: без тире в начале строк */
 .terms__notes li::before { content: none; }
+
+/* ===== Leckoff 11.12: расстояния между секциями =====
+   Все промежутки между секциями = расстоянию от текста меню до первой кнопки (30 px).
+   Поменять сразу везде — правьте --lk-gap. */
+.theme-leckoff { --lk-gap: 30px; }
+.theme-leckoff #private,
+.theme-leckoff #gallery,
+.theme-leckoff #location { padding-top: var(--lk-gap) !important; padding-bottom: 0; }
+.theme-leckoff #location { padding-bottom: var(--lk-gap); }
+.theme-leckoff .gal-more { margin-top: var(--lk-gap); }
+.theme-leckoff .menu-btns { margin-top: var(--lk-gap); }
+
+/* Кнопки меню: четыре одинаковые (на компьютере 2×2, на телефоне столбиком) */
+.theme-leckoff .menu-btns { grid-template-columns: repeat(2, 1fr); max-width: 520px; }
+@media (max-width: 900px) { .theme-leckoff .menu-btns { grid-template-columns: 1fr; max-width: none; } }
+
+/* Попап «Сегодня на ланч» с PDF */
+.lunch { max-width: 860px; }
+.lunch__frame { margin-top: 18px; height: min(75vh, 900px); background: var(--soft); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
+.lunch__frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.lunch__status { color: var(--muted); padding: 24px; text-align: center; }
+
+/* Местоположение: адреса слева, карта справа (размер как у карты Bazar) */
+.loc { display: grid; grid-template-columns: 1fr 1.4fr; gap: 32px; align-items: stretch; margin-top: 18px; }
+.loc__text { display: flex; flex-direction: column; gap: 22px; }
+.loc__item { display: flex; gap: 14px; align-items: flex-start; }
+.loc__item div { display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
+.loc__item b { font-weight: 500; }
+.loc__mark { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+.loc__btn { align-self: flex-start; margin-top: auto; }
+.loc__map { border: 1px solid var(--line); background: var(--soft); }
+.loc__map iframe { display: block; width: 100%; height: 420px; border: 0; }
+@media (max-width: 900px) {
+  .loc { grid-template-columns: 1fr; gap: 22px; }
+  .loc__map iframe { height: 320px; }
+  .loc__btn { width: 100%; text-align: center; }
+}
+
+/* Фраза «Нужен только банкет или фуршет…» ровно посередине между пакетом и карточками */
+.theme-leckoff .formats__q { margin-top: var(--lk-gap) !important; margin-bottom: var(--lk-gap) !important; }
+
+/* Время работы: две строки как обычный текст, без доп. отступа и другого шрифта */
+.theme-leckoff .vh__info .vh__cell .muted-s { padding-top: 0; line-height: inherit; font-size: inherit; color: inherit; }
+.theme-leckoff .vh__info .vh__cell > .nowrap { white-space: normal; }
+
+/* Плашка «Условия проведения» — на таком же расстоянии от карточек, как остальные блоки */
+.theme-leckoff .terms { margin-top: var(--lk-gap) !important; }

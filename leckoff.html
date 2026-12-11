@@ -114,6 +114,7 @@
           <a href="#" class="btn btn--fill" data-open="menuModal">Основное меню</a>
           <a href="#" class="btn btn--dark" data-open="banquetMenu">Банкетное меню</a>
           <a href="#" class="btn btn--dark" data-open="buffetMenu">Фуршетное меню</a>
+          <a href="#" class="btn btn--dark menu-btns__lunch" data-open="lunchModal" data-lunch>Сегодня на ланч</a>
         </div>
       </div>
     </div>
@@ -135,11 +136,11 @@
           <h3 class="package__title">Праздник<br>на 20 гостей</h3>
           <p class="package__lead">Всё уже продумано: меню, напитки, торт, цветы, свечи и 6 часов аренды зала. <br class="br-air">Вам остаётся только пригласить гостей.</p>
           <ul class="package__list">
-            <li>Банкетное меню на 20 гостей + фуршет из 40 канапе</li>
-            <li>Безлимитные лимонады, морс, <br class="br-air">чай и кофе</li>
-            <li>Праздничный торт 2 кг с фейерверком или свечами</li>
-            <li>Горка шампанского с сухим льдом, пробковый сбор включён</li>
-            <li>Живые цветы bud vases, свечи, бархатный текстиль</li>
+            <li>банкетное меню на 20 гостей + фуршет из 40 канапе</li>
+            <li>безлимитные лимонады, морс, <br class="br-air">чай и кофе</li>
+            <li>праздничный торт 2 кг с фейерверком или свечами</li>
+            <li>горка шампанского с сухим льдом, пробковый сбор включён</li>
+            <li>живые цветы bud vases, свечи, бархатный текстиль</li>
             <li>6 часов аренды в подарок (до 22:00)<br class="br-air"> и плазменная панель</li>
           </ul>
           <div class="package__price">
@@ -241,6 +242,30 @@
       <div class="gal-grid" data-gal-panel="lk-events">
       </div>
       <div class="gal-grid" data-gal-panel="lk-food">
+      </div>
+    </div>
+  </section>
+
+  <!-- МЕСТОПОЛОЖЕНИЕ: Leckoff и Дворец бракосочетания № 2.
+       Карта: карточка Leckoff в Яндексе (oid=137272180723), центр — у Дворца бракосочетания № 2 (Фурштатская, 52), масштаб z=17 -->
+  <section id="location" class="section">
+    <div class="container reveal">
+      <div class="eyebrow">местоположение</div>
+      <div class="loc">
+        <div class="loc__text">
+          <div class="loc__item">
+            <span class="loc__mark">A</span>
+            <div><b>ЛЕСKOFF</b><span>ул. Фурштатская, 50</span><span class="metro"><img src="img/metro.png" alt="Метро" width="16" height="13">Чернышевская</span></div>
+          </div>
+          <div class="loc__item">
+            <span class="loc__mark">B</span>
+            <div><b><a href="https://yandex.ru/maps/org/dvorets_brakosochetaniya_2/1063007010/" target="_blank" rel="noopener">Дворец бракосочетания № 2</a></b><span>ул. Фурштатская, 52 — в соседнем доме</span></div>
+          </div>
+          <a class="btn btn--dark loc__btn" href="https://yandex.ru/maps/org/leskoff_/137272180723/" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
+        </div>
+        <div class="loc__map">
+          <iframe src="https://yandex.ru/map-widget/v1/?ll=30.364871%2C59.945392&z=17&mode=search&oid=137272180723&ol=biz" title="Leckoff и Дворец бракосочетания № 2 на карте" loading="lazy" allowfullscreen></iframe>
+        </div>
       </div>
     </div>
   </section>
@@ -707,9 +732,11 @@
         <h3 class="menu-sub">Зал</h3>
         <div class="dish"><span class="dish__name">6 часов аренды ресторана в подарок</span><span class="dish__price dish__weight">до 22:00</span></div>
         <div class="dish"><span class="dish__name">Плазменная панель</span><span class="dish__price dish__weight"></span></div>
+        <h3 class="menu-sub">Дополнительно</h3>
+        <div class="dish"><span class="dish__name">Каждый дополнительный гость по пакетному предложению</span><span class="dish__price dish__weight">+10 000 ₽</span></div>
       </div>
       <div class="pkg-total">Стоимость предложения: <s>235 000 ₽</s> <b>200 000 ₽*</b></div>
-      <p class="menu-footnote">* Сервисный сбор не включён. ** Каждый дополнительный гость по пакетному предложению — +10 000 ₽.<br>Забронировать: <a href="tel:+79218066517">+7 (921) 806-65-17</a></p>
+      <p class="menu-footnote">* Сервисный сбор не включён.<br>Забронировать: <a href="tel:+79218066517">+7 (921) 806-65-17</a></p>
     </div>
   </div>
 
@@ -747,6 +774,16 @@
         <div class="dish"><span class="dish__name">Свой торт</span><span class="dish__price dish__weight">1 000 ₽/кг</span><span class="dish__desc">сервисный сбор</span></div>
       </div>
       <p class="menu-footnote">Бронирование мероприятий и детали меню: <a href="tel:+79218066517">+7 (921) 806-65-17</a></p>
+    </div>
+  </div>
+
+  <!-- ПОПАП: ЛАНЧ (PDF из папки на Google Диске; папка указана в gallery-config.js → lunchFolder) -->
+  <div class="modal" id="lunchModal">
+    <div class="modal__box lunch">
+      <button class="modal__close" aria-label="Закрыть">×</button>
+      <div class="eyebrow">Leckoff · будни 12:00–16:00</div>
+      <h2 class="h2">Сегодня на ланч</h2>
+      <div class="lunch__frame"><p class="lunch__status">Загружаем меню…</p></div>
     </div>
   </div>
 

@@ -12,6 +12,8 @@
    ===================================================================== */
 window.GALLERY_CONFIG = {
   apiKey: 'AIzaSyDI35gA1ahdto1x_9cMQ5bvfZXffycElSw',
+  // Папка с PDF «Сегодня на ланч» (Leckoff): в ней лежит один PDF, сайт показывает самый свежий
+  lunchFolder: '1zkwGiUTykO-uvyaFPJrADkr4_oAxRoQU',
   folders: {
     'lk-main':   '1Qy7JGT1XV3Ej4Nzz69_5NnPgY7guhp_i',   // Leckoff — Основной зал
     'lk-living': '18vJRJSL_j1N_hnLVZoXxtmhSnnDDA_1P',   // Leckoff — Гостиная

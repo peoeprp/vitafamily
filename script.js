@@ -585,3 +585,28 @@ document.querySelectorAll('[data-hero-slider]').forEach(async box => {
 
 // Мессенджеры без ссылки (href="#") — не прыгаем наверх страницы
 document.querySelectorAll('.socials a.is-todo').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
+// «Сегодня на ланч»: берём самый свежий PDF из папки на Google Диске и показываем прямо в попапе
+(() => {
+  const btn = document.querySelector('[data-lunch]');
+  const box = document.querySelector('#lunchModal .lunch__frame');
+  const cfg = window.GALLERY_CONFIG || {};
+  if (!btn || !box) return;
+  let loaded = false;
+  btn.addEventListener('click', async () => {
+    if (loaded) return;
+    const status = box.querySelector('.lunch__status');
+    try {
+      if (!cfg.apiKey || !cfg.lunchFolder) throw new Error('no config');
+      const q = encodeURIComponent(`'${cfg.lunchFolder}' in parents and mimeType='application/pdf' and trashed=false`);
+      const r = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&orderBy=modifiedTime desc&pageSize=1&fields=files(id,name)&key=${cfg.apiKey}`);
+      const data = await r.json();
+      const f = data.files && data.files[0];
+      if (!f) throw new Error('no pdf');
+      box.innerHTML = `<iframe src="https://drive.google.com/file/d/${f.id}/preview" title="Меню бизнес-ланча" allow="autoplay"></iframe>`;
+      loaded = true;
+    } catch (e) {
+      status.innerHTML = 'Не получилось загрузить меню ланча. Позвоните нам: <a href="tel:+79218066517">+7 (921) 806-65-17</a>';
+    }
+  });
+})();
