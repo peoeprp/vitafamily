@@ -52,10 +52,18 @@
         <a href="#package" class="btn btn--dark">Пакетное предложение</a>
         <a href="#terms" class="btn btn--dark">Условия</a>
       </div>
-      <div class="vh__info vh__info--3">
-        <div><b>Площадь зала</b>96 м²</div>
-        <div><b>Гостей</b>от 10 до 60</div>
-        <div><b>Телефон</b><a href="tel:+79219547503">+7 (921) 954-75-03</a></div>
+      <div class="vh__info vh__info--pv">
+        <div><b>Площадь зала</b><span>96 м²</span></div>
+        <div><b>Гостей</b><span>от 10 до 60</span></div>
+        <div class="vh__cell"><b>Телефон</b><a href="tel:+79219547503" class="vh__phone">+7 (921) 954-75-03</a></div>
+        <div class="vh__cell"><b>Мы в соцсетях</b>
+          <!-- Мессенджеры Provence: ссылки меняются здесь -->
+          <span class="socials">
+            <a href="https://vk.ru/banketniyzalprovence" target="_blank" rel="noopener" aria-label="Provence во ВКонтакте"><img src="img/icons/social/vk-lavender.svg" alt="ВКонтакте"></a>
+            <a href="https://t.me/banketniy_zal" target="_blank" rel="noopener" aria-label="Telegram-канал Provence"><img src="img/icons/social/telegram-lavender.svg" alt="Telegram"></a>
+            <a href="https://wa.me/79219547503" target="_blank" rel="noopener" aria-label="Написать Provence в WhatsApp"><img src="img/icons/social/whatsapp-lavender.svg" alt="WhatsApp"></a>
+            <a href="https://max.ru/u/f9LHodD0cOKOMaVb7eHdwOW0qWGGuZ_inKB4c4DfkWStTutdCejVnGDTV8A" target="_blank" rel="noopener" aria-label="Provence в MAX"><img src="img/icons/social/max-lavender.svg" alt="MAX"></a>
+          </span></div>
       </div>
     </div>
     <div class="vh__media hs" data-hero-slider="pv-all" style="--grad: linear-gradient(135deg,#b9a6d3,#7A5C9E)">
@@ -119,7 +127,7 @@
         </div>
         <div class="package__body">
           <div class="eyebrow">Пакетное предложение</div>
-          <h3 class="package__title">Готовые решения<br>для праздника</h3>
+          <h3 class="package__title">Готовые решения для праздника</h3>
           <p class="package__lead">Меню, торт, фуршет, декор и 7 часов зала — одним пакетом. Выберите количество гостей и добавьте то, что нужно:</p>
           <div class="seg" role="group" aria-label="Количество гостей">
             <button class="seg__btn is-active" data-guests="20" data-drinks="10 л" data-furshet="40 шт." data-cake="2 кг" data-old="236 500" data-new="170 000" data-old-nh="176 500" data-new-nh="125 000">20</button>
@@ -142,9 +150,8 @@
           </ul>
           <div class="package__price">
             <s id="pkOld">236 500 ₽</s>
-            <strong><span id="pkNew">170 000 ₽</span><sup>*</sup></strong>
+            <strong><span id="pkNew">170 000 ₽</span></strong>
           </div>
-          <p class="package__fine">* Сервис ресторана 10% в стоимость пакетных предложений не включён.</p>
           <div class="package__actions">
             <a href="#" class="btn btn--fill" data-open="pkgModal">Что входит в пакет</a>
           </div>
@@ -196,7 +203,7 @@
   </section>
 
   <!-- УСЛОВИЯ -->
-  <section id="terms" class="section" style="padding-top:0">
+  <section id="terms" class="section">
     <div class="container">
       <div class="terms reveal">
         <div class="terms__head">
@@ -212,10 +219,10 @@
           <div class="terms__row" role="row"><span>Май–сентябрь, декабрь</span><span class="terms__num">от 120 000 ₽</span><span>от 140 000 ₽</span></div>
         </div>
         <ul class="terms__notes">
-          <li>5 часов аренды — бесплатно при заказе по банкетному меню</li>
-          <li>7 часов аренды — бесплатно при заказе пакетного предложения</li>
-          <li>Продление после бесплатного времени и после 23:00 — 10 000 ₽/час</li>
-          <li>В стоимость входит: базовый текстильный декор, копии живых цветов, белый ресторанный фарфор и бокалы, звуковое и световое оборудование</li>
+          <li>5 часов аренды — бесплатно при заказе по банкетному меню.</li>
+          <li>7 часов аренды — бесплатно при заказе пакетного предложения.</li>
+          <li>Продление после бесплатного времени и после 23:00 — 10 000 ₽/час.</li>
+          <li>В стоимость входит: базовый текстильный декор, копии живых цветов, белый ресторанный фарфор и бокалы, звуковое и световое оборудование.</li>
         </ul>
         <div class="terms__extras terms__extras--4">
           <a href="#" class="extra" data-open="condModal" data-tab-open="pc-decor"><b>Дополнительный декор</b><span>скатерти, Bud Vases, свечи</span></a>
@@ -305,7 +312,7 @@
       </div>
 
       <div class="menu-panel active" id="pv-1">
-        <div class="set-price"><s>4 725 ₽</s> <b>3 850 ₽</b> <span>на гостя · общий выход 1 000 г на гостя</span></div>
+        <div class="set-price"><s>4 725 ₽</s> <b>3 850 ₽</b> <span>на гостя</span><small class="set-price__note">общий выход 1 000 г на гостя</small></div>
         <h3 class="menu-sub">Салаты и закуски</h3>
         <div class="dish"><span class="dish__name">Салат «Цезарь»</span><span class="dish__price dish__weight"></span><span class="dish__desc">куриное филе, свежий салат айсберг, сыр пармезан, томаты черри, багет, соус «цезарь»</span></div>
         <div class="dish"><span class="dish__name">Салат «Греческий»</span><span class="dish__price dish__weight"></span><span class="dish__desc">свежие овощи, сыр фета, маслины, оливковый дрессинг</span></div>
@@ -322,7 +329,7 @@
         <div class="dish"><span class="dish__name">Хлебная корзина</span><span class="dish__price dish__weight"></span><span class="dish__desc">чёрный хлеб и багет</span></div>
       </div>
       <div class="menu-panel" id="pv-2">
-        <div class="set-price"><s>6 575 ₽</s> <b>4 400 ₽</b> <span>на гостя · общий выход 1 270 г на гостя</span></div>
+        <div class="set-price"><s>6 575 ₽</s> <b>4 400 ₽</b> <span>на гостя</span><small class="set-price__note">общий выход 1 270 г на гостя</small></div>
         <h3 class="menu-sub">Салаты и закуски</h3>
         <div class="dish"><span class="dish__name">Салат «Цезарь»</span><span class="dish__price dish__weight"></span><span class="dish__desc">куриное филе, свежий салат айсберг, сыр пармезан, томаты черри, багет, соус «цезарь»</span></div>
         <div class="dish"><span class="dish__name">Салат с печёными баклажанами</span><span class="dish__price dish__weight"></span><span class="dish__desc">микс салат, паприка, сливочный сыр, томаты, печёные баклажаны</span></div>
@@ -344,7 +351,7 @@
         <div class="dish"><span class="dish__name">Сезонные фрукты</span><span class="dish__price dish__weight"></span></div>
       </div>
       <div class="menu-panel" id="pv-3">
-        <div class="set-price"><s>7 725 ₽</s> <b>5 550 ₽</b> <span>на гостя · общий выход 1 320 г на гостя</span></div>
+        <div class="set-price"><s>7 725 ₽</s> <b>5 550 ₽</b> <span>на гостя</span><small class="set-price__note">общий выход 1 320 г на гостя</small></div>
         <h3 class="menu-sub">Салаты и закуски</h3>
         <div class="dish"><span class="dish__name">Салат «Цезарь» с креветками</span><span class="dish__price dish__weight"></span><span class="dish__desc">куриное филе, свежий салат айсберг, сыр пармезан, томаты черри, багет, соус «цезарь»</span></div>
         <div class="dish"><span class="dish__name">Салат «а-ля Нисуаз»</span><span class="dish__price dish__weight"></span><span class="dish__desc">тунец, картофель, красный лук, корнишоны, микс салат, перепелиные яйца, томаты, горчично-медовый соус</span></div>
@@ -368,7 +375,7 @@
         <div class="dish"><span class="dish__name">Сезонные фрукты</span><span class="dish__price dish__weight"></span></div>
       </div>
       <div class="menu-panel" id="pv-4">
-        <div class="set-price"><s>8 050 ₽</s> <b>5 950 ₽</b> <span>на гостя · общий выход 1 320 г на гостя</span></div>
+        <div class="set-price"><s>8 050 ₽</s> <b>5 950 ₽</b> <span>на гостя</span><small class="set-price__note">общий выход 1 320 г на гостя</small></div>
         <h3 class="menu-sub">Салаты и закуски</h3>
         <div class="dish"><span class="dish__name">Салат «Цезарь» с креветками</span><span class="dish__price dish__weight"></span><span class="dish__desc">куриное филе, свежий салат айсберг, сыр пармезан, томаты черри, багет, соус «цезарь»</span></div>
         <div class="dish"><span class="dish__name">Салат с палтусом</span><span class="dish__price dish__weight"></span><span class="dish__desc">палтус, картофель, красный лук, микс салат, яйцо, томаты, соус</span></div>

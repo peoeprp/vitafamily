@@ -529,7 +529,7 @@ img { max-width: 100%; display: block; }
    ===================================================================== */
 @font-face {
   font-family: "Respawn";
-  src: local("Respawn"), url("fonts/Respawn.woff2") format("woff2"), url("fonts/Respawn.woff") format("woff"),
+  src: local("Respawn"), 
        url("fonts/Respawn.ttf") format("truetype"), url("fonts/Respawn.otf") format("opentype");
   font-display: swap;
 }
@@ -1014,7 +1014,7 @@ img { max-width: 100%; display: block; }
   /* Банкетное меню: цена в одну строку, подпись ниже */
   .set-price { padding: 16px 18px; gap: 4px 12px; }
   .set-price b { font-size: 26px; }
-  .set-price span { flex-basis: 100%; white-space: normal; }
+  .set-price span { white-space: nowrap; }
 
   /* Стоимость пакета: каждая строка — карточка */
   .modal .terms__table { border-top: 0; display: grid; gap: 10px; }
@@ -1542,3 +1542,298 @@ br.br-air { display: none; }
 /* Банкет / Фуршет: «на персону» справа от цены, по нижней линии — на всех экранах */
 .format__price { display: flex; align-items: baseline; gap: 6px; flex-wrap: nowrap; white-space: nowrap; }
 .format__price span { white-space: nowrap; }
+
+/* ===================== BAZAR 23.12 ===================== */
+/* Адрес + Instagram в начале */
+.bz-hero__kicker { display: inline-flex; align-items: center; gap: 10px; }
+.bz-insta { display: inline-flex; align-items: flex-start; line-height: 0; opacity: .95; transition: transform .2s; }
+.bz-insta:hover { transform: rotate(-8deg) scale(1.1); }
+.bz-insta img { width: 18px; height: 18px; }
+.bz-insta sup { font-size: 10px; line-height: 1; color: #fff; margin-left: 1px; }
+
+/* Первый экран ниже: бегущая строка видна сразу, без прокрутки */
+.bz-hero { min-height: calc(100vh - 140px); min-height: calc(100svh - 140px); padding: 104px 0 72px; }
+@media (max-width: 900px) {
+  .bz-hero { min-height: calc(100svh - 130px); padding: 96px 0 36px; }
+  .bz-hero__meta { margin-top: 26px; }
+  .bz-hero__tag { margin-top: 22px; }
+  .bz-hero__actions { margin-top: 24px; }
+}
+
+/* Часы работы в «О нас» */
+.bz-hours { font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; font-size: 14px !important; }
+
+/* Таблица цен: столбцы одинаковой ширины, цифры и заголовки по центру столбца */
+.bz-row { grid-template-columns: 1fr repeat(3, 132px); column-gap: 0; }
+.bz-row--head div, .bz-row__p { text-align: center; font-variant-numeric: tabular-nums; }
+.bz-row--head div:first-child { text-align: left; }
+@media (max-width: 900px) {
+  .bz-row { grid-template-columns: repeat(3, 1fr); column-gap: 0; }
+  .bz-row__p { text-align: center; }
+  .bz-row__p + .bz-row__p { border-left: 1px solid var(--line); }
+}
+
+/* ===== BAZAR: интерактив (bazar-fx.js) ===== */
+/* 1. «Изнанка» первого экрана под линзой: жёлтый фон, чёрная сетка и текст */
+.bz-hero { overflow: hidden; }
+.bz-hero__alt {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none; display: flex; align-items: center;
+  padding: inherit; color: #000; clip-path: circle(0px at 50% 50%); will-change: clip-path;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 150px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 1px, transparent 1px 150px),
+    var(--yellow);
+}
+.bz-hero__alt .bz-hero__inner { width: 100%; }
+.bz-hero__alt .bz-btn { color: #000; border-color: #000; transform: none !important; }
+.bz-hero__alt .bz-btn--white { background: #000; color: var(--yellow); }
+.bz-hero__alt .bz-insta img { filter: invert(1); }
+.bz-hero__alt .bz-insta sup { color: #000; }
+.bz-hero__alt .bz-hero__tag { color: var(--accent); }
+.bz-hero__inner .btn { transition: transform .25s cubic-bezier(.2,.8,.2,1), background .2s, color .2s; }
+
+/* 3. Строки меню: красная заливка выезжает слева, текст белеет; наклейка за курсором */
+.bz-row:not(.bz-row--head) { position: relative; isolation: isolate; transition: color .25s; }
+.bz-row:not(.bz-row--head)::before {
+  content: ""; position: absolute; inset: 0 -14px; z-index: -1; background: var(--accent);
+  transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2,.8,.2,1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .bz-row:not(.bz-row--head):hover { color: #fff; }
+  .bz-row:not(.bz-row--head):hover::before { transform: scaleX(1); }
+  .bz-row:not(.bz-row--head):hover .bz-row__name span,
+  .bz-row:not(.bz-row--head):hover .bz-row__p { color: #fff; }
+}
+.bz-sticker {
+  position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none;
+  font-family: var(--brush); font-size: 30px; line-height: 1; white-space: nowrap;
+  background: var(--yellow); color: #000; padding: 10px 16px 8px; border: 2px solid #000; box-shadow: 4px 4px 0 #000;
+  transform: translate3d(-200px,-200px,0) scale(0); transition: none;
+}
+
+/* 5. Заголовок «О нас» поднимается по словам */
+.bz-split .bz-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
+.bz-split .bz-w > span { display: inline-block; transform: translateY(105%); transition: transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d); }
+.bz-split.is-in .bz-w > span { transform: none; }
+@media (prefers-reduced-motion: reduce) { .bz-split .bz-w > span { transform: none; transition: none; } }
+
+/* ===== BAZAR: эффекты прокрутки (включаются классом .bz-fx из bazar-fx.js) =====
+   --hp — насколько ушёл первый экран (0…1); --p — насколько блок «въехал» в экран (0…1);
+   --t — путь блока через экран (0…1). Все сдвиги — только transform/opacity. */
+.bz-fx .bz-hero { --hp: 0; }
+.bz-l { display: inline-block; }
+.bz-fx .bz-hero .bz-l {
+  transform: translate3d(calc(var(--i) * var(--hp) * 16vw), calc(var(--hp) * (var(--i) * var(--i)) * -22px), 0)
+             rotate(calc(var(--i) * var(--hp) * 14deg));
+  will-change: transform;
+}
+.bz-fx .bz-hero__sub { transform: translateY(calc(var(--hp) * 60px)) scale(calc(1 + var(--hp) * .25)); }
+.bz-fx .bz-hero__tag { transform: translateY(calc(var(--hp) * 90px)) rotate(calc(-2deg - var(--hp) * 8deg)); opacity: calc(1 - var(--hp) * 1.2); }
+.bz-fx .bz-hero__actions, .bz-fx .bz-hero__meta { opacity: calc(1 - var(--hp) * 1.6); transform: translateY(calc(var(--hp) * 40px)); }
+.bz-fx .bz-hero__kicker { transform: translateY(calc(var(--hp) * -50px)); opacity: calc(1 - var(--hp) * 1.4); }
+
+/* «О нас»: плитки с цифрами съезжаются с краёв */
+.bz-fx .bz-facts { --p: 1; }
+.bz-fx .bz-facts > div { transform: translate3d(calc((1 - var(--p)) * var(--s) * 70px), calc((1 - var(--p)) * 40px), 0) rotate(calc((1 - var(--p)) * var(--s) * 4deg)); }
+
+/* Шахматная лента едет вбок при прокрутке */
+.bz-checker { position: relative; overflow: hidden; }
+.bz-fx .bz-checker { background: none; --t: 0; }
+.bz-fx .bz-checker::before {
+  content: ""; position: absolute; inset: 0 -100% 0 0;
+  background: conic-gradient(var(--accent) 25%, #fff 0 50%, var(--accent) 0 75%, #fff 0) 0 0 / 64px 64px;
+  transform: translate3d(calc(var(--t) * -512px), 0, 0); will-change: transform;
+}
+@media (max-width: 900px) { .bz-fx .bz-checker::before { background-size: 40px 40px; transform: translate3d(calc(var(--t) * -320px), 0, 0); } }
+
+/* Меню: «MENU» и «Шаверма» съезжаются навстречу друг другу */
+.bz-fx .bz-menu-head { --p: 1; }
+.bz-fx .bz-menu-head .bz-brush { transform: translate3d(calc((1 - var(--p)) * -28vw), 0, 0) rotate(calc(-4deg - (1 - var(--p)) * 18deg)); }
+.bz-fx .bz-menu-head .h2 { transform: translate3d(calc((1 - var(--p)) * 28vw), 0, 0); }
+/* строки таблицы — по очереди слева и справа */
+.bz-fx .bz-table { --p: 1; }
+.bz-fx .bz-table .bz-row:not(.bz-row--head) { transform: translate3d(calc((1 - var(--p)) * var(--s) * 12vw), 0, 0); }
+/* карточки «Закуски / Кофе / Не кофе» — веером к центру */
+.bz-fx .bz-cols { --p: 1; }
+.bz-fx .bz-cols > .bz-card { transform: translate3d(calc((1 - var(--p)) * var(--s) * 18vw), calc((1 - var(--p)) * 60px), 0) rotate(calc((1 - var(--p)) * var(--s) * 8deg)); }
+
+/* SPECIAL: чёрный блок «переворачивается» в экран */
+.bz-fx .bz-offer { --p: 1; perspective: 1400px; overflow: hidden; }
+.bz-fx .bz-offer__inner { transition: opacity .9s ease; transform-origin: 50% 0; transform: rotateX(calc((1 - var(--p)) * 38deg)) scale(calc(.86 + var(--p) * .14)); }
+.bz-fx .bz-offer__label { transform: rotate(calc((1 - var(--p)) * -14deg)) scale(calc(.7 + var(--p) * .3)); }
+.bz-fx .bz-offer__item:nth-child(1) { transform: translate3d(calc((1 - var(--p)) * -16vw), 0, 0); }
+.bz-fx .bz-offer__item:nth-child(2) { transform: translate3d(calc((1 - var(--p)) * 16vw), 0, 0); }
+
+/* Как нас найти: текст слева, карта и фото съезжаются с разных сторон */
+.bz-fx .bz-find { --p: 1; }
+.bz-fx .bz-find > div:first-child { transform: translate3d(calc((1 - var(--p)) * -10vw), 0, 0); }
+.bz-fx .bz-find .bz-map { transform: translate3d(0, calc((1 - var(--p)) * 80px), 0) rotate(calc((1 - var(--p)) * -3deg)); }
+.bz-fx .bz-find .bz-photo { transform: translate3d(calc((1 - var(--p)) * 14vw), calc((1 - var(--p)) * 30px), 0) rotate(calc((1 - var(--p)) * 7deg)); }
+
+/* не даём горизонтальной прокрутки от выехавших элементов */
+.theme-bazar .section, .theme-bazar .bz-offer { overflow-x: clip; }
+
+/* ===== BAZAR: «Привет от Bazar» (по мотивам экрана с подписью у Ландо Норриса) =====
+   --h — прогресс прокрутки внутри блока (0…1), его пишет bazar-fx.js */
+.bz-hello { position: relative; height: 260vh; background: #0d0d0d; color: #fff; --h: 0; }
+.bz-hello__pin {
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  display: grid; place-items: center;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 150px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, transparent 1px 150px);
+}
+.bz-hello__top { position: absolute; top: 108px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; opacity: calc(.4 + var(--h) * 3); }
+.bz-hello__top img { width: 64px; height: auto; }
+/* две строки текста едут навстречу друг другу, фото — поверх них */
+.bz-hello__lines { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 0; }
+.bz-hello__line { white-space: nowrap; line-height: .95; }
+.bz-hello__line > div { display: inline-flex; will-change: transform; }
+.bz-hello__line--a { font-family: var(--brush); color: var(--yellow); font-size: clamp(64px, 11vw, 170px); }
+.bz-hello__line--a > div { transform: translate3d(calc(-8% - var(--h) * 30%), 0, 0); }
+.bz-hello__line--b { font-weight: 700; color: #fff; font-size: clamp(44px, 8vw, 128px); letter-spacing: -.02em; margin-top: .05em; }
+.bz-hello__line--b > div { transform: translate3d(calc(-42% + var(--h) * 30%), 0, 0); }
+/* фото: чёрно-белое, тонированное фирменным красным */
+.bz-hello__photo {
+  position: relative; z-index: 2; margin: 0; width: min(34vw, 520px); aspect-ratio: 4 / 5; overflow: hidden;
+  background: var(--accent); border: 2px solid #000;
+  transform: scale(calc(.86 + var(--h) * .14)) rotate(calc(-3deg + var(--h) * 3deg)); will-change: transform;
+}
+.bz-hello__photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.15) brightness(1.05); mix-blend-mode: multiply; }
+/* подпись рисуется по мере прокрутки */
+.bz-hello__sig { position: absolute; z-index: 3; left: 50%; top: 50%; width: min(92vw, 1180px); height: auto; transform: translate(-50%, -46%) rotate(-4deg); overflow: visible; pointer-events: none; }
+.bz-hello__sig path { fill: none; stroke: var(--yellow); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1 1; stroke-dashoffset: var(--sig, 0); }
+@media (max-width: 900px) {
+  .bz-hello { height: 210vh; }
+  .bz-hello__top { top: 92px; }
+  .bz-hello__photo { width: 56vw; }
+  .bz-hello__line--a { font-size: 96px; }
+  .bz-hello__line--b { font-size: 60px; }
+  .bz-hello__line--a > div { transform: translate3d(calc(-6% - var(--h) * 40%), 0, 0); }
+  .bz-hello__line--b > div { transform: translate3d(calc(-50% + var(--h) * 40%), 0, 0); }
+  .bz-hello__sig { width: 118vw; }
+  .bz-hello__sig path { stroke-width: 14; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bz-hello { height: auto; }
+  .bz-hello__pin { position: relative; }
+}
+
+/* Скрытый заголовок для поисковиков и экранных дикторов */
+.vh-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ===== SPECIAL в стиле «Привет от Bazar»: красная сетка, строки навстречу, карточки поверх ===== */
+.bz-offer--lines {
+  position: relative; overflow: hidden; padding: 190px 0; color: #000; --t: .5;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.38) 0 1px, transparent 1px 150px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.38) 0 1px, transparent 1px 150px),
+    var(--accent);
+}
+.bz-offer__lines { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.bz-offer__line--a > div { transform: translate3d(calc(-10% - var(--t) * 30%), 0, 0); }
+.bz-offer__line--b > div { transform: translate3d(calc(-45% + var(--t) * 30%), 0, 0); }
+.bz-offer__line--a { color: var(--yellow); font-size: clamp(90px, 15vw, 230px); }
+.bz-offer__line--b { color: #fff; }
+.bz-offer--lines .bz-offer__inner { position: relative; z-index: 2; display: block; transform: none !important; }
+.bz-offer--lines .bz-offer__items { grid-template-columns: 1fr 1fr; max-width: 860px; margin: 0 auto; gap: 24px; }
+.bz-offer--lines .bz-offer__item { background: #fff; color: #000; border: 2px solid #000; box-shadow: 8px 8px 0 #000; padding: 30px 28px; }
+.bz-offer--lines .bz-offer__item:nth-child(2) { background: var(--yellow); }
+.bz-offer--lines .bz-offer__item b { color: var(--accent); }
+.bz-offer--lines .bz-offer__item span { color: #000; opacity: .75; }
+.bz-fx .bz-offer--lines .bz-offer__item:nth-child(1) { transform: translate3d(calc((1 - var(--p)) * -22vw), 0, 0) rotate(calc(-2deg + (1 - var(--p)) * -10deg)); }
+.bz-fx .bz-offer--lines .bz-offer__item:nth-child(2) { transform: translate3d(calc((1 - var(--p)) * 22vw), 0, 0) rotate(calc(2deg + (1 - var(--p)) * 10deg)); }
+@media (max-width: 900px) {
+  .bz-offer--lines { padding: 90px 0; }
+  .bz-offer--lines .bz-offer__items { grid-template-columns: 1fr; gap: 18px; max-width: 340px; }
+  .bz-offer__line--a { font-size: 110px; }
+  .bz-offer__line--b { font-size: 54px; }
+}
+
+/* Меню на телефоне и компьютере: каждая строка и карточка въезжает сама, по очереди с разных сторон */
+.bz-fx .bz-table .bz-row:not(.bz-row--head) { --p: 1; opacity: calc(.15 + var(--p) * .85);
+  transform: translate3d(calc((1 - var(--p)) * var(--s) * 70vw), 0, 0) rotate(calc((1 - var(--p)) * var(--s) * 4deg)); }
+.bz-fx .bz-cols > .bz-card { --p: 1; opacity: calc(.15 + var(--p) * .85);
+  transform: translate3d(calc((1 - var(--p)) * var(--s) * 70vw), calc((1 - var(--p)) * 40px), 0) rotate(calc((1 - var(--p)) * var(--s) * 8deg)); }
+.bz-fx .bz-topping { --p: 1; transform: translate3d(calc((1 - var(--p)) * 60vw), 0, 0); }
+@media (max-width: 900px) {
+  /* на телефоне строки SPECIAL — над и под карточками, чтобы их было видно */
+  .bz-offer--lines { padding: 150px 0 140px; }
+  .bz-offer__lines { top: 18px; bottom: 18px; transform: none; display: flex; flex-direction: column; justify-content: space-between; }
+}
+
+/* Цена и «на персону / на гостя» — в одну линию по нижнему краю, как логотип и «since» */
+.set-price { align-items: baseline; }
+.set-price span { white-space: nowrap; }
+.set-price__note { flex-basis: 100%; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+
+/* ===================== PROVENCE 23.12: как у Leckoff ===================== */
+/* Заголовки одного размера и начертания. Поменять размер сразу везде — правьте --pv-title */
+.theme-provence { --pv-title: clamp(34px, 4.5vw, 58px); --pv-gap: 30px; }
+.theme-provence .section .h2,
+.theme-provence .package__title,
+.theme-provence .terms__title,
+.theme-provence .stats__title,
+.theme-provence #pkgModal .h2,
+.theme-provence #menuModal .h2 {
+  font-family: var(--serif); font-weight: 300; font-size: var(--pv-title);
+  line-height: 1.1; letter-spacing: .03em; text-transform: uppercase;
+}
+/* фирменная деталь Provence: тонкая лавандовая веточка-черта под заголовком раздела */
+.theme-provence .section .h2::after {
+  content: ""; display: block; width: 56px; height: 1px; margin-top: 18px; background: var(--accent); opacity: .6;
+}
+.theme-provence .menus__head .h2::after { display: none; }
+
+/* Первый экран: колонки «Площадь / Гостей / Телефон» выровнены по нижней линии, иконки под телефоном */
+.theme-provence .vh__info > div { display: flex; flex-direction: column; align-items: flex-start; }
+.theme-provence .vh__info > div > b { margin-bottom: auto; padding-bottom: 4px; }
+.theme-provence .vh__info .socials { margin-top: 10px; }
+
+/* Расстояния между секциями = 30 px, как у Leckoff (меняется в --pv-gap) */
+.theme-provence #package,
+.theme-provence #menu,
+.theme-provence #steps,
+.theme-provence #terms,
+.theme-provence #gallery { padding-top: var(--pv-gap) !important; padding-bottom: 0; }
+.theme-provence #about { padding-bottom: 0; }
+.theme-provence main > .section:last-of-type, .theme-provence #gallery { padding-bottom: var(--pv-gap); }
+.theme-provence #package { padding-top: calc(var(--pv-gap) * 2) !important; }
+.theme-provence .menus__head { margin-bottom: var(--pv-gap); }
+.theme-provence .gift { margin-top: var(--pv-gap); }
+.theme-provence .pv-steps { margin: var(--pv-gap) 0; }
+.theme-provence .stats__title { margin-top: calc(var(--pv-gap) * 2); }
+.theme-provence .stats__title + .stats { margin-top: var(--pv-gap); }
+.theme-provence .terms__extras, .theme-provence .terms__contact { margin-top: var(--pv-gap); }
+.theme-provence .gal-more { margin-top: var(--pv-gap); }
+
+/* «Стоимость меню действительна до…» — тем же стилем, что фраза у Leckoff */
+.theme-provence .menus__valid {
+  margin: var(--pv-gap) auto 0; text-align: center; font-size: 12px; line-height: 1.7;
+  letter-spacing: .3em; text-transform: uppercase; color: var(--accent);
+}
+
+/* Условия: «Минимальный заказ» тонким шрифтом */
+.theme-provence .terms__title { font-size: clamp(26px, 3vw, 40px); }
+
+@media (max-width: 900px) {
+  .theme-provence #package { padding-top: var(--pv-gap) !important; }
+  .theme-provence .stats__title { margin-top: var(--pv-gap); }
+}
+.theme-provence .vh__info > div > b { margin-bottom: 0; }
+.theme-provence .package__title { font-size: clamp(30px, 3.2vw, 46px); }
+@media (max-width: 600px) {
+  .theme-provence .vh__info--3 { grid-template-columns: auto auto 1fr; column-gap: 22px; }
+  .theme-provence .vh__info--3 > div:last-child { grid-column: auto; }
+  .theme-provence .menus__valid { letter-spacing: .18em; font-size: 11px; }
+}
+/* заголовок попапа меню — как у Leckoff, обычным регистром */
+.theme-provence #menuModal .h2 { text-transform: none; font-size: clamp(30px, 3.6vw, 44px); letter-spacing: 0; }
+
+/* Provence 23.12: первый экран — 2 столбика, как у Leckoff (площадь · гости / телефон · соцсети) */
+.theme-provence .vh__info--pv { grid-template-columns: 1fr 1fr; }
+.theme-provence .vh__info--pv .socials { margin-top: 2px; }
+/* Плашка на фото пакета: бежевая, текст коричневый, как остальной текст */
+.theme-provence .package__badge { background: #FFF3DF; color: var(--ink); }
