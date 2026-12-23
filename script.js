@@ -271,7 +271,7 @@ document.querySelectorAll('.projects').forEach(p => {
       try { files = files.concat((await driveQuery(sub.id)).filter(f => f.mimeType !== FOLDER)); } catch (e) {}
     }
     files.sort((a, b) => (b.createdTime || '').localeCompare(a.createdTime || ''));
-    return files.map(f => ({ small: thumb(f.id, 900), full: thumb(f.id, 2400) }));
+    return files.map(f => ({ id: f.id, t: f.createdTime || '', name: f.name || '', small: thumb(f.id, 900), full: thumb(f.id, 2400) }));
   };
   const tile = (p, n) => {
     const b = document.createElement('button');
@@ -293,6 +293,59 @@ document.querySelectorAll('.projects').forEach(p => {
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && all.classList.contains('open') && !document.querySelector('.lightbox.open')) close(); });
   }
 
+  const palCache = {};
+  const palList = f => palCache[f] || (palCache[f] = driveList(f).catch(e => { console.warn('Палитра: папка не загрузилась', f, e); return []; }));
+  // Палитра цветов над галереей (gallery-config.js → palette): кружок открывает свою фотографию
+  const palette = (grid, key, photos) => {
+    const list = cfg.palette && cfg.palette[key];
+    if (!list || !list.length || !photos.length) return;
+    const base = n => n.toLowerCase().replace(/\.[a-z0-9]+$/, '').trim();
+    const used = new Set();
+    const pick = (want, k) => {
+      let p = want ? photos.find(x => base(x.name) === base(want)) : null;
+      if (!p) p = photos.find((x, j) => j >= k && !used.has(x)) || photos.find(x => !used.has(x));
+      if (p) used.add(p); return p;
+    };
+    const wrap = document.createElement('div');
+    wrap.className = 'pal'; wrap.setAttribute('aria-label', 'Палитра Provence: нажмите на цвет, чтобы открыть фото');
+    // режим «сортировка»: у цвета указана своя папка (folder) — нажатие показывает в галерее только её фото
+    const sorting = list.some(c => c.folder);
+    const filterBy = async (b, c) => {
+      const on = !b.classList.contains('is-active');
+      wrap.querySelectorAll('.pal-dot').forEach(x => { x.classList.remove('is-active'); if (x.hasAttribute('aria-pressed')) x.setAttribute('aria-pressed', 'false'); });
+      if (reset) reset.hidden = !on;
+      if (!on) { fill(grid, photos, 'Все фото'); return; }
+      b.classList.add('is-active'); b.setAttribute('aria-pressed', 'true'); grid.classList.add('is-loading');
+      const ph = await palList(c.folder);
+      grid.classList.remove('is-loading');
+      if (b.classList.contains('is-active')) fill(grid, ph, 'Фото · ' + (c.name || 'цвет'));
+    };
+    let reset = null;
+    list.forEach((c, k) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'pal-dot';
+      if (c.folder) {
+        b.addEventListener('click', () => filterBy(b, c));
+        b.setAttribute('aria-pressed', 'false');
+      } else {
+        const p = pick(c.photo, k); if (!p) return;
+        b.dataset.full = p.full;
+      }
+      const cols = c.colors || [c.color], c1 = cols[0], c2 = cols[1] || cols[0];
+      b.style.setProperty('--c', c1); b.style.setProperty('--c2', c2);
+      b.setAttribute('aria-label', (c.name || 'Цвет') + ' — открыть фото');
+      b.innerHTML = `<i></i><span>${c.name || ''}</span>`;
+      wrap.appendChild(b);
+    });
+    if (sorting) {
+      reset = document.createElement('button');
+      reset.type = 'button'; reset.className = 'pal-reset'; reset.hidden = true; reset.textContent = 'Все фото';
+      reset.addEventListener('click', () => { wrap.querySelectorAll('.pal-dot').forEach(x => x.classList.remove('is-active')); reset.hidden = true; fill(grid, photos, 'Все фото'); });
+      wrap.appendChild(reset);
+    }
+    if (wrap.querySelector('.pal-dot')) grid.before(wrap);
+  };
+
   const cache = {};
   window.vitaGalleryPhotos = key => {
     if (!cache[key]) {
@@ -303,22 +356,36 @@ document.querySelectorAll('.projects').forEach(p => {
     }
     return cache[key];
   };
-  const setup = async (grid, sec) => {
-    const key = grid.dataset.galPanel;
-    const photos = await window.vitaGalleryPhotos(key);
+  // заполнить сетку фото (+ кнопка «Смотреть все фото», если фото больше perPage)
+  const fill = (grid, photos, title) => {
     grid.innerHTML = '';
     photos.slice(0, per).forEach((p, k) => grid.appendChild(tile(p, k + 1)));
-    grid.dataset.count = photos.length;
+    if (grid._more) { grid._more.remove(); grid._more = null; }
     if (photos.length > per) {
       const more = document.createElement('button');
       more.type = 'button'; more.className = 'btn btn--dark gal-more';
       more.innerHTML = `Смотреть все фото <span>${photos.length}</span>`;
-      const tab = sec.querySelector(`.gal-tab[data-gal="${key}"]`);
-      more.addEventListener('click', () => openAll(photos, tab ? 'Фото · ' + tab.textContent : 'Все фото'));
+      more.addEventListener('click', () => openAll(photos, title));
       grid.after(more); grid._more = more;
     }
-    // пустые вкладки и галереи прячем
+  };
+  const setup = async (grid, sec) => {
+    const key = grid.dataset.galPanel;
+    let photos = await window.vitaGalleryPhotos(key);
+    // если у цветов палитры есть свои папки — галерея собирается из них (новые сверху), основная папка — запасной вариант
+    const palFolders = ((cfg.palette && cfg.palette[key]) || []).map(c => c.folder).filter(Boolean);
+    if (cfg.apiKey && palFolders.length) {
+      const lists = await Promise.all(palFolders.map(f => palList(f)));
+      const seen = new Set(), merged = [];
+      lists.flat().forEach(p => { if (!seen.has(p.id)) { seen.add(p.id); merged.push(p); } });
+      merged.sort((a, b) => b.t.localeCompare(a.t));
+      if (merged.length) photos = merged;
+    }
     const tab = sec.querySelector(`.gal-tab[data-gal="${key}"]`);
+    fill(grid, photos, tab ? 'Фото · ' + tab.textContent : 'Все фото');
+    grid.dataset.count = photos.length;
+    palette(grid, key, photos);
+    // пустые вкладки и галереи прячем
     if (tab && !photos.length) tab.hidden = true;
   };
 
@@ -349,9 +416,9 @@ document.querySelectorAll('.projects').forEach(p => {
   const close = () => { lb.classList.remove('open'); if (!all || !all.classList.contains('open')) document.body.style.overflow = ''; };
   const step = d => { i = (i + d + list.length) % list.length; show(); };
   document.addEventListener('click', e => {
-    const it = e.target.closest('.gal-item');
+    const it = e.target.closest('.gal-item, .pal-dot[data-full]');
     if (!it) return;
-    list = [...it.parentElement.querySelectorAll('.gal-item')]; i = list.indexOf(it);
+    list = [...it.parentElement.children].filter(x => x.dataset.full); i = list.indexOf(it);
     show(); lb.classList.add('open'); document.body.style.overflow = 'hidden';
   });
   lb.querySelector('.lightbox__nav--prev').addEventListener('click', e => { e.stopPropagation(); step(-1); });

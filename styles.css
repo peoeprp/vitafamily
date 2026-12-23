@@ -1860,3 +1860,206 @@ br.br-air { display: none; }
 .bz-hello__photo img { filter: none; mix-blend-mode: normal; }
 .bz-hello__sig path { stroke: #fff; filter: drop-shadow(0 3px 0 rgba(120,0,0,.35)); }
 @media (max-width: 900px) { .bz-hello__photo { border-width: 6px; } }
+
+/* ===== Bazar SPECIAL: третья плашка «Соус с собой» ===== */
+.bz-offer--lines .bz-offer__items { grid-template-columns: repeat(3, 1fr); max-width: 1120px; }
+.bz-offer--lines .bz-offer__item--sauce { background: var(--accent); color: #fff; }
+.bz-offer--lines .bz-offer__item--sauce b { color: var(--yellow); }
+.bz-offer--lines .bz-offer__item--sauce span { color: #fff; opacity: .85; }
+.bz-offer__item i { display: block; font-style: normal; font-family: var(--brush); font-size: 24px; line-height: 1.05; color: #fff; margin-bottom: 10px; transform: rotate(-2deg); transform-origin: left; }
+.bz-fx .bz-offer--lines .bz-offer__item:nth-child(3) { transform: translate3d(0, calc((1 - var(--p)) * 30vh), 0) rotate(calc(-1.5deg + (1 - var(--p)) * -8deg)); }
+@media (max-width: 900px) {
+  .bz-offer--lines .bz-offer__items { grid-template-columns: 1fr; max-width: 340px; }
+  .bz-fx .bz-offer--lines .bz-offer__item:nth-child(3) { transform: translate3d(calc((1 - var(--p)) * -22vw), 0, 0) rotate(calc(-2deg + (1 - var(--p)) * -10deg)); }
+}
+
+/* ===================== PROVENCE 23.12 (вечер): шрифты как у Leckoff + палитра Purple Liliac / Spice Matcha =====================
+   Цвета из палитры: лиловый #C7AEDA и матча #B2CD79. Для текста — более глубокий лиловый, чтобы читался на бежевом. */
+.theme-provence {
+  --pv-lilac: #C7AEDA;
+  --pv-matcha: #B2CD79;
+  --accent: #8A68AE;          /* лиловый для текста и цифр */
+  --accent-dark: #6E4F92;
+  --accent-on-dark: #C7AEDA;
+  --soft: #EFE6F5;            /* светло-лиловые плашки */
+}
+/* надписи — как «еда · вино» и «мероприятия» у Leckoff */
+.theme-provence .pv-kicker,
+.theme-provence .pv-sub { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--accent); }
+/* заголовки — тот же размер, что у Leckoff */
+.theme-provence .package__title { font-size: var(--pv-title); }
+.theme-provence .terms__title { font-size: clamp(26px, 3vw, 38px); letter-spacing: .02em; }
+.theme-provence .menu-card__n, .theme-provence .stat b { font-weight: 300; }
+@media (max-width: 600px) { .theme-provence .menus__valid { letter-spacing: .3em; font-size: 12px; } }
+
+/* кнопки: лиловые с коричневым текстом, при наведении — матча */
+.theme-provence .btn--fill,
+.theme-provence .package .package__actions .btn--fill { background: var(--pv-lilac); border-color: var(--pv-lilac); color: var(--ink); }
+.theme-provence .btn--fill:hover,
+.theme-provence .package .package__actions .btn--fill:hover { background: var(--pv-matcha); border-color: var(--pv-matcha); color: var(--ink); }
+/* пакет на лиловом, активная кнопка гостей и кнопка «что входит» — коричневые */
+.theme-provence .package { background: var(--pv-lilac); --accent-on-dark: #26140C; --seg-active-text: #fff; }
+.theme-provence .package__body .eyebrow { color: #4E3470; }
+.theme-provence .package .package__actions .btn--fill { background: var(--ink); border-color: var(--ink); color: #FFF3DF; }
+.theme-provence .package .package__actions .btn--fill:hover { background: var(--pv-matcha); border-color: var(--pv-matcha); color: var(--ink); }
+/* «в подарок» — матча */
+.theme-provence .gift { background: #EEF4E0; border-left-color: var(--pv-matcha); }
+/* шаги: точки матча */
+.theme-provence .pv-steps li::after { background: var(--pv-matcha); }
+.theme-provence .vh__sprig, .theme-provence .pv-sprig { color: var(--accent); }
+.theme-provence .section .h2::after { background: var(--pv-matcha); opacity: 1; height: 2px; }
+/* фраза про соус: кисть Respawn без кириллицы — пишем фирменным жирным шрифтом */
+.bz-offer__item i { font-family: inherit; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #fff; line-height: 1.35; transform: none; }
+.theme-provence .stat b { white-space: nowrap; }
+@media (max-width: 600px) { .theme-provence .stat b { font-size: 26px; } }
+
+/* ===== Provence 23.12 (21:00): зелёный как на референсе (тёмная олива + шалфей), фон #F8F4FF ===== */
+.theme-provence {
+  --bg: #F8F4FF;              /* подложка страницы — светлая, чуть серо-лиловая */
+  --pv-olive: #3F4B2A;        /* тёмно-оливковый */
+  --pv-sage: #B7C29A;         /* шалфей */
+  --pv-matcha: var(--pv-sage);
+}
+.theme-provence body, body.theme-provence { background: var(--bg); }
+.theme-provence .btn--fill:hover,
+.theme-provence .package .package__actions .btn--fill,
+.theme-provence .package .package__actions .btn--fill:hover { background: var(--pv-olive); border-color: var(--pv-olive); color: #F8F4FF; }
+.theme-provence .package .package__actions .btn--fill:hover { background: var(--ink); border-color: var(--ink); }
+.theme-provence .gift { background: #ECEFE2; border-left-color: var(--pv-olive); }
+.theme-provence .pv-steps li::after { background: var(--pv-olive); }
+.theme-provence .section .h2::after { background: var(--pv-olive); height: 1px; }
+.theme-provence .package__badge { background: #F8F4FF; }
+.theme-provence .seg__btn.is-active { background: var(--pv-olive); border-color: var(--pv-olive); }
+/* карточки — белые на светлом фоне, подвал — тёмно-оливковый, как зелёная панель на референсе */
+.theme-provence { --card: #FFFFFF; --line: rgba(63, 75, 42, .16); --dark: #3F4B2A; }
+
+/* ===== Provence 23.12 (21:30) ===== */
+/* «ПРОВАНС» — того же размера и начертания, что «ЛЕСKOFF» */
+.theme-provence .pv-title { font-family: var(--serif); font-weight: 300; font-size: var(--pv-title); line-height: 1.1; letter-spacing: .03em; gap: 10px; }
+.theme-provence .pv-title .vh__sprig { width: clamp(18px, 1.6vw, 26px); height: auto; }
+.theme-provence .pv-kicker { margin-bottom: 22px; }
+/* номера банкетных меню — как «ПРОВАНС» */
+.theme-provence .menu-card__n { font-family: var(--serif); font-weight: 300; font-size: var(--pv-title); line-height: 1; letter-spacing: .03em; }
+.theme-provence .vh__info a[href^="https://2gis"] { border-bottom: 1px solid var(--line); }
+
+/* шапка — цветом фона страницы, а не бежевая */
+.theme-provence .header.scrolled { background: rgba(248, 244, 255, .96); }
+
+/* «Прованс в цифрах»: 7 фактов — 4 + 3 на компьютере, последний растянут; на телефоне 2 колонки */
+.theme-provence .stats--pv { grid-template-columns: repeat(4, 1fr); }
+.theme-provence .stats--pv .stat:last-child { grid-column: span 2; }
+@media (max-width: 900px) { .theme-provence .stats--pv { grid-template-columns: 1fr 1fr; } }
+
+/* пакет: только лиловый, без зелёного — кнопки тёмно-лиловые */
+.theme-provence .seg__btn.is-active { background: #4E3470; border-color: #4E3470; }
+.theme-provence .package .package__actions .btn--fill { background: #4E3470; border-color: #4E3470; color: #fff; }
+.theme-provence .package .package__actions .btn--fill:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+/* зелёный — в других местах: цифры фактов, номера шагов, «смотреть меню» */
+.theme-provence .stat b { color: var(--pv-olive); }
+.theme-provence .pv-steps li::before { color: var(--pv-olive); }
+.theme-provence .menu-card__go { color: var(--pv-olive); }
+
+/* «Четыре шага до праздника» — без черты под заголовком */
+.theme-provence #steps .h2::after { display: none; }
+
+/* Условия: цены в обеих колонках на одной линии и одного вида */
+.theme-provence .terms__table--days .terms__row { align-items: center; }
+.theme-provence .terms__table--days .terms__row span { align-self: center; }
+.theme-provence .terms__table--days .terms__row:not(.terms__row--head) span:nth-child(2),
+.theme-provence .terms__table--days .terms__row:not(.terms__row--head) span:nth-child(3) { font-size: 20px; font-weight: 600; color: var(--accent); text-align: right; }
+@media (max-width: 600px) {
+  .theme-provence .terms__table--days .terms__row:not(.terms__row--head) span:nth-child(2),
+  .theme-provence .terms__table--days .terms__row:not(.terms__row--head) span:nth-child(3) { font-size: 15px; }
+  .theme-provence .terms__table--days .terms__row--head span:nth-child(2) { text-align: right; }
+}
+.theme-provence .terms__table--days .terms__row--head span:nth-child(2) { text-align: right; }
+
+/* ===== Provence 23.12 (21:45) ===== */
+/* отступы между блоками — ровно 30 px, как у Leckoff */
+.theme-provence #package { padding-top: var(--pv-gap) !important; }
+.theme-provence .terms { margin-top: 0 !important; }
+.theme-provence #terms { padding-bottom: var(--pv-gap); }
+.theme-provence .pv-steps-sec .btn { margin-bottom: 0; }
+/* пакетное предложение — светлее */
+.theme-provence .package { background: #E2D5EE; }
+/* скидка в карточках меню */
+.menu-card__p sup { font-size: .55em; margin-left: 1px; color: var(--accent); }
+.menu-card__sale { display: inline-block; margin-left: 8px; padding: 2px 7px; font-style: normal; font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; vertical-align: middle; color: #fff; background: var(--pv-olive, var(--accent)); }
+.set-price__note { line-height: 1.5; }
+.theme-provence .package { margin-top: 0; }
+
+/* ===== Палитра над галереей Provence (цвета и фото — в gallery-config.js → palette) ===== */
+.pal { display: flex; flex-wrap: wrap; gap: 18px 26px; margin: 0 0 var(--pv-gap, 30px); }
+.pal-dot { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0; border: 0; background: none; cursor: zoom-in; font: inherit; color: var(--ink); }
+.pal-dot i { display: block; width: 54px; height: 54px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgba(0,0,0,.08), inset 0 0 0 1px rgba(255,255,255,.25); transition: transform .25s, box-shadow .25s; }
+.pal-dot span { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+/* превью фото при наведении */
+.pal-dot::before { content: ""; position: absolute; bottom: calc(100% + 12px); left: 50%; width: 150px; aspect-ratio: 4 / 5; transform: translate(-50%, 8px) scale(.96);
+  background: var(--img) center / cover no-repeat, var(--c); border: 4px solid #fff; box-shadow: 0 14px 34px rgba(40,20,60,.22);
+  opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 5; }
+@media (hover: hover) {
+  .pal-dot:hover i, .pal-dot:focus-visible i { transform: scale(1.12); box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 0 0 5px #fff, 0 0 0 6px var(--c); }
+  .pal-dot:hover::before, .pal-dot:focus-visible::before { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+@media (max-width: 600px) {
+  .pal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 10px; }
+  .pal-dot i { width: 48px; height: 48px; }
+}
+
+/* Палитра 23.12: кружки-сочетания (левая половина — первый цвет, правая — второй), название — при наведении */
+.pal { gap: 16px; }
+.pal-dot { gap: 0; }
+.pal-dot::before { display: none; }
+.pal-dot i { width: 56px; height: 56px; background: linear-gradient(90deg, var(--c) 0 50%, var(--c2) 50% 100%); }
+.pal-dot span {
+  position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translate(-50%, 6px);
+  white-space: nowrap; padding: 7px 12px; background: var(--ink); color: #fff; font-size: 10px; letter-spacing: .16em;
+  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 5;
+}
+.pal-dot span::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--ink); }
+.pal-dot:hover span, .pal-dot:focus-visible span { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 600px) {
+  .pal { grid-template-columns: repeat(4, 1fr); gap: 14px; justify-items: center; }
+  .pal-dot i { width: 50px; height: 50px; }
+}
+
+/* ===== Provence 24.12 ===== */
+/* «О зале»: без буквицы */
+.theme-provence .about--pv p:first-child::first-letter { float: none; font-size: inherit; line-height: inherit; padding: 0; color: inherit; font-family: inherit; }
+/* блоки «Для каких событий» и «Кому подойдёт» */
+.pv-fit { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: var(--pv-gap); }
+.pv-fit__card { background: var(--card); border: 1px solid var(--line); padding: 30px 32px; font-size: 15px; line-height: 1.65; color: var(--muted); }
+.pv-fit__title { font-family: var(--serif); font-weight: 300; font-size: clamp(22px, 2vw, 28px); line-height: 1.2; letter-spacing: .02em; text-transform: uppercase; color: var(--ink); margin: 0 0 16px; }
+.pv-fit__card p { margin: 0 0 10px; }
+.pv-fit__card ul { list-style: none; margin: 4px 0 14px; padding: 0; }
+.pv-fit__card li { position: relative; padding: 8px 0 8px 20px; border-top: 1px solid var(--line); }
+.pv-fit__card li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 7px; height: 7px; border-radius: 50%; background: var(--pv-olive); }
+.pv-fit__card li b { font-weight: 500; color: var(--ink); }
+.pv-fit__note { margin: 0 !important; color: var(--pv-olive); font-weight: 500; }
+@media (max-width: 900px) { .pv-fit { grid-template-columns: 1fr; } .pv-fit__card { padding: 24px 20px; } }
+
+/* «Прованс в цифрах»: 5 фактов — в один ряд; на телефоне 2 колонки, последний на всю ширину */
+.theme-provence .stats--pv5 { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 900px) {
+  .theme-provence .stats--pv5 { grid-template-columns: 1fr 1fr; }
+  .theme-provence .stats--pv5 .stat:last-child { grid-column: 1 / -1; }
+}
+
+/* первый экран: кнопки при наведении — оливковые */
+@media (hover: hover) {
+  .theme-provence .vh .btn:hover { background: var(--pv-olive); border-color: var(--pv-olive); color: #fff; }
+}
+
+/* от меню разделов до «О зале» — 30 px, как между остальными блоками */
+.theme-provence #about { padding-top: var(--pv-gap) !important; }
+/* подсказки палитры: на сенсорных экранах не нужны (и не должны раздвигать страницу вбок) */
+@media (hover: none), (max-width: 600px) { .pal-dot span { display: none; } }
+.theme-provence .gal-sec { overflow-x: clip; }
+
+/* Палитра — режим сортировки по цвету */
+.pal-dot.is-active i { transform: scale(1.12); box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 0 0 5px #fff, 0 0 0 6px var(--ink); }
+.pal-dot[aria-pressed] { cursor: pointer; }
+.pal-reset { align-self: center; padding: 10px 16px; border: 1px solid var(--line); background: var(--card); font: inherit; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); cursor: pointer; }
+.pal-reset:hover { background: var(--pv-olive, var(--ink)); color: #fff; border-color: transparent; }
+.gal-grid.is-loading { opacity: .4; transition: opacity .2s; }
+@media (max-width: 600px) { .pal-reset { grid-column: 1 / -1; justify-self: center; } }
