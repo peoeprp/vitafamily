@@ -2070,3 +2070,11 @@ br.br-air { display: none; }
 .palette__row .pal-dot span { position: static; display: block !important; transform: none; opacity: 1; padding: 6px 0 0; background: none; color: var(--muted); font-size: 10px; letter-spacing: .1em; white-space: normal; text-align: center; max-width: 84px; line-height: 1.35; }
 .palette__row .pal-dot span::after { display: none; }
 @media (hover: hover) { .palette__row .pal-dot:hover i { transform: scale(1.1); box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 0 0 4px #fff, 0 0 0 5px var(--c2); } }
+
+/* Provence 24.12 (вечер): кнопки пакетного предложения — цветом иконок соцсетей */
+.theme-provence .seg__btn.is-active { background: #7A5C9E; border-color: #7A5C9E; }
+.theme-provence .package .package__actions .btn--fill { background: #7A5C9E; border-color: #7A5C9E; color: #fff; }
+.theme-provence .package .package__actions .btn--fill:hover { background: var(--pv-olive); border-color: var(--pv-olive); color: #fff; }
+#pkgModal .palette { margin-top: 28px; }
+/* «О зале» и «Кухня» — маленькие надписи (eyebrow), без крупного заголовка */
+.theme-provence h2.eyebrow { margin: 0 0 18px; font-weight: inherit; }
