@@ -2081,4 +2081,4 @@ br.br-air { display: none; }
 
 /* Provence 24.12: новый логотип-надпись PROVENCE (639×118) — по размеру как логотип Leckoff в шапке */
 .logo--provence .logo__img, .header.scrolled .logo--provence .logo__img { height: 34px; }
-@media (max-width: 900px) { .logo--provence .logo__img, .header.scrolled .logo--provence .logo__img { height: 24px; } }
+@media (max-width: 900px) { .logo--provence .logo__img, .header.scrolled .logo--provence .logo__img { height: 20px; } }
