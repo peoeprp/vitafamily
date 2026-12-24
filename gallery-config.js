@@ -37,12 +37,12 @@ window.GALLERY_CONFIG = {
   palette: {
     'pv-all': [
       { colors: ['#F3EBDD'],            name: 'Айвори',               photo: '', folder: '1PoVvkfXmkRtUY5eikdGDp03bnfboZnMl' },
-      { colors: ['#F3EBDD', '#6E1A2B'], name: 'Айвори + бургунди',    photo: '', folder: '' },
-      { colors: ['#F3EBDD', '#6B7442'], name: 'Айвори + оливка',      photo: '', folder: '' },
+      { colors: ['#F3EBDD', '#6E1A2B'], name: 'Айвори + бургунди',    photo: '', folder: '1j3v3ZRPV9ZHrFDK3t_hEvhfquwQ94Vb4' },
+      { colors: ['#F3EBDD', '#6B7442'], name: 'Айвори + оливка',      photo: '', folder: '1VkjumBfNWlxAGAVOEexNjVLI90Em5SLY' },
       { colors: ['#A9C4DE', '#E58A3A'], name: 'Голубой + оранж',      photo: '', folder: '' },
       { colors: ['#A9C4DE', '#6E1A2B'], name: 'Голубой + бургунди',   photo: '', folder: '1pN_dq2y9nnjCi0yTrhlaPTKYY502ueDa' },
       { colors: ['#E8B9C3'],            name: 'Розовый',              photo: '', folder: '' },
-      { colors: ['#6B7442'],            name: 'Оливковый',            photo: '', folder: '' },
+      { colors: ['#6B7442'],            name: 'Оливковый',            photo: '', folder: '1OYcQ9DV1ZoDWifpCXt7Czt8dspAApwe_' },
       { colors: ['#6B7442', '#6E1A2B'], name: 'Оливковый + бургунди', photo: '', folder: '' }
     ]
   },

@@ -2063,3 +2063,10 @@ br.br-air { display: none; }
 .pal-reset:hover { background: var(--pv-olive, var(--ink)); color: #fff; border-color: transparent; }
 .gal-grid.is-loading { opacity: .4; transition: opacity .2s; }
 @media (max-width: 600px) { .pal-reset { grid-column: 1 / -1; justify-self: center; } }
+
+/* Палитра в попапе «Декор» — такие же кружки, как в галерее; подпись под кружком */
+.palette__row .pal-dot { cursor: pointer; }
+.palette__row .pal-dot i { width: 46px; height: 46px; }
+.palette__row .pal-dot span { position: static; display: block !important; transform: none; opacity: 1; padding: 6px 0 0; background: none; color: var(--muted); font-size: 10px; letter-spacing: .1em; white-space: normal; text-align: center; max-width: 84px; line-height: 1.35; }
+.palette__row .pal-dot span::after { display: none; }
+@media (hover: hover) { .palette__row .pal-dot:hover i { transform: scale(1.1); box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 0 0 4px #fff, 0 0 0 5px var(--c2); } }

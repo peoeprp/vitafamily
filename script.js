@@ -323,17 +323,18 @@ document.querySelectorAll('.projects').forEach(p => {
     let reset = null;
     list.forEach((c, k) => {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'pal-dot';
+      b.type = 'button'; b.className = 'pal-dot'; b.dataset.i = k;
       if (c.folder) {
         b.addEventListener('click', () => filterBy(b, c));
         b.setAttribute('aria-pressed', 'false');
+        b.dataset.label = (c.name || 'Цвет') + ' — показать фото этого цвета';
       } else {
         const p = pick(c.photo, k); if (!p) return;
         b.dataset.full = p.full;
       }
       const cols = c.colors || [c.color], c1 = cols[0], c2 = cols[1] || cols[0];
       b.style.setProperty('--c', c1); b.style.setProperty('--c2', c2);
-      b.setAttribute('aria-label', (c.name || 'Цвет') + ' — открыть фото');
+      b.setAttribute('aria-label', b.dataset.label || (c.name || 'Цвет') + ' — открыть фото');
       b.innerHTML = `<i></i><span>${c.name || ''}</span>`;
       wrap.appendChild(b);
     });
@@ -345,6 +346,32 @@ document.querySelectorAll('.projects').forEach(p => {
     }
     if (wrap.querySelector('.pal-dot')) grid.before(wrap);
   };
+
+  // Кружки палитры в других местах страницы (попап «Декор»): нажатие → галерея с этим цветом
+  document.querySelectorAll('[data-pal-link]').forEach(row => {
+    const list = (cfg.palette && cfg.palette[row.dataset.palLink]) || [];
+    list.forEach((c, k) => {
+      const cols = c.colors || [c.color];
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'pal-dot pal-dot--link';
+      b.style.setProperty('--c', cols[0]); b.style.setProperty('--c2', cols[1] || cols[0]);
+      b.setAttribute('aria-label', (c.name || 'Цвет') + ' — посмотреть в галерее');
+      b.innerHTML = `<i></i><span>${c.name || ''}</span>`;
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.modal.open').forEach(m => { m.classList.remove('open'); document.body.style.overflow = ''; });
+        const gal = document.getElementById('gallery');
+        if (gal) gal.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const go = (n = 0) => {
+          const dot = document.querySelector(`.pal .pal-dot[data-i="${k}"]`);
+          if (!dot) { if (n < 40) setTimeout(() => go(n + 1), 250); return; }
+          if (c.folder) { if (!dot.classList.contains('is-active')) dot.click(); }
+          else setTimeout(() => dot.click(), 700);   // цвет без папки — открываем его фото
+        };
+        go();
+      });
+      row.appendChild(b);
+    });
+  });
 
   const cache = {};
   window.vitaGalleryPhotos = key => {
