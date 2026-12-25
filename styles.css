@@ -2081,4 +2081,94 @@ br.br-air { display: none; }
 
 /* Provence 24.12: новый логотип-надпись PROVENCE (639×118) — по размеру как логотип Leckoff в шапке */
 .logo--provence .logo__img, .header.scrolled .logo--provence .logo__img { height: 34px; }
-@media (max-width: 900px) { .logo--provence .logo__img, .header.scrolled .logo--provence .logo__img { height: 20px; } }
+@media (max-width: 900px) { .logo--provence .logo__img, .header.scrolled .logo--provence .logo__img { height: 24px; } }
+
+/* ===== Бегущая строка «Свадебный дизайнер» внизу карточки пакетного предложения (Leckoff и Provence) ===== */
+.wed-strip {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 0; overflow: hidden;
+  min-height: 46px; border-top: 1px solid rgba(255,255,255,.18); text-decoration: none;
+  font-size: 12px; letter-spacing: .08em; color: inherit;
+}
+.wed-strip__tag, .wed-strip__go {
+  flex: none; align-self: stretch; display: flex; align-items: center; padding: 0 18px;
+  font-size: 10px; letter-spacing: .22em; text-transform: uppercase; white-space: nowrap; position: relative; z-index: 1;
+}
+.wed-strip__run { flex: 1; display: flex; width: max-content; min-width: 0; white-space: nowrap; animation: wed-run 46s linear infinite;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.wed-strip__run > span { flex: none; padding-right: 0; }
+.wed-strip__run i { font-style: normal; margin: 0 14px; opacity: .7; }
+.wed-strip:hover .wed-strip__run { animation-play-state: paused; }
+@keyframes wed-run { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .wed-strip__run { animation: none; } }
+@media (max-width: 600px) { .wed-strip__go { display: none; } .wed-strip__tag { padding: 0 12px; } }
+
+/* Leckoff: карточка тёмная — строка бежевая */
+.theme-leckoff .wed-strip { background: rgba(255,243,223,.06); color: #FFF3DF; }
+.theme-leckoff .wed-strip__tag { background: #FFF3DF; color: var(--ink); }
+.theme-leckoff .wed-strip__go { border-left: 1px solid rgba(255,243,223,.25); }
+.theme-leckoff .wed-strip:hover .wed-strip__go { background: #FFF3DF; color: var(--ink); }
+/* Provence: карточка лиловая — строка светлая с лиловым */
+.theme-provence .wed-strip { background: rgba(255,255,255,.45); color: #4E3470; border-top-color: rgba(78,52,112,.18); }
+.theme-provence .wed-strip__tag { background: #7A5C9E; color: #fff; }
+.theme-provence .wed-strip__go { border-left: 1px solid rgba(78,52,112,.2); }
+.theme-provence .wed-strip:hover .wed-strip__go { background: var(--pv-olive); color: #fff; }
+/* строка: окно + дорожка, чтобы цикл шёл без рывка */
+.wed-strip__run { flex: 1; min-width: 0; width: auto; display: block; overflow: hidden; animation: none; }
+.wed-strip__track { display: flex; width: max-content; animation: wed-run 46s linear infinite; }
+.wed-strip__track > span { flex: none; }
+.wed-strip:hover .wed-strip__track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .wed-strip__track { animation: none; } }
+
+/* ===== Плашка «Свадебный дизайнер» под дополнительными услугами (Leckoff и Provence) ===== */
+.wed-card {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px 28px;
+  margin-top: 16px; padding: 24px 28px; text-decoration: none; color: var(--ink);
+  background: var(--card, #fff); border: 1px solid var(--line); transition: border-color .25s, background .25s;
+}
+.wed-card__tag { grid-row: 1 / 3; align-self: center; font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--accent); writing-mode: vertical-rl; transform: rotate(180deg); padding-left: 18px; border-left: 1px solid var(--line); }
+.wed-card__title { font-family: var(--serif); font-weight: 300; font-size: clamp(22px, 2vw, 28px); letter-spacing: .03em; text-transform: uppercase; }
+.wed-card__text { grid-column: 2; font-size: 14px; line-height: 1.6; color: var(--muted); max-width: 760px; }
+.wed-card__go { grid-column: 3; grid-row: 1 / 3; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; padding: 14px 18px; border: 1px solid currentColor; transition: background .25s, color .25s; }
+.wed-card:hover { border-color: var(--accent); }
+.wed-card:hover .wed-card__go { background: var(--ink); color: #fff; border-color: var(--ink); }
+.theme-provence .wed-card:hover .wed-card__go { background: var(--pv-olive); border-color: var(--pv-olive); }
+@media (max-width: 760px) {
+  .wed-card { grid-template-columns: 1fr; padding: 22px 20px; gap: 10px; }
+  .wed-card__tag { grid-row: auto; writing-mode: horizontal-tb; transform: none; padding: 0; border: 0; }
+  .wed-card__text, .wed-card__go { grid-column: 1; grid-row: auto; }
+  .wed-card__go { justify-self: start; margin-top: 6px; }
+}
+.dish__link { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
+.dish__link:hover { color: var(--accent); }
+
+/* ===== Provence 25.12: правки заказчицы ===== */
+/* «Прованс в цифрах» — заголовок в одну строку; «Четыре шага до праздника» — того же размера */
+.theme-provence .stats__title,
+.theme-provence #steps .h2 { font-size: clamp(24px, 3.4vw, 46px); }
+.theme-provence .stats__title { white-space: nowrap; }
+/* 7 фактов в один ряд на компьютере; планшет — 4, телефон — 2 (последний на всю ширину) */
+.theme-provence .stats--pv7 { grid-template-columns: repeat(7, 1fr); }
+.theme-provence .stats--pv7 .stat b { font-size: clamp(26px, 2.6vw, 38px); }
+@media (max-width: 1100px) { .theme-provence .stats--pv7 { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 600px) {
+  .theme-provence .stats--pv7 { grid-template-columns: 1fr 1fr; }
+  .theme-provence .stats--pv7 .stat:last-child { grid-column: 1 / -1; }
+}
+/* цифры шагов 01–04 — как цифры «Прованс в цифрах» */
+.theme-provence .pv-steps li::before { font-family: var(--serif); font-weight: 300; font-size: clamp(26px, 2.6vw, 38px); color: var(--pv-olive); }
+/* «Меню №1»: слово «меню» мелко перед номером, как «since» у логотипа */
+.theme-provence .menu-card__n small { font-size: .32em; letter-spacing: .24em; text-transform: uppercase; vertical-align: .35em; margin-right: 4px; color: var(--muted); }
+.theme-provence .menu-card__sale { letter-spacing: .1em; }
+/* Условия: «вс–чт» и «пт–сб» одного цвета */
+.theme-provence .terms__row--head span { color: var(--accent) !important; }
+.theme-provence .terms__row--head span:first-child { color: var(--muted) !important; }
+.theme-provence .stats--pv7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.theme-provence .stats--pv7 .stat b { font-size: clamp(24px, 2.2vw, 32px); }
+@media (max-width: 1100px) { .theme-provence .stats--pv7 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .theme-provence .stats--pv7 { grid-template-columns: 1fr 1fr; } }
+.theme-provence .pv-steps li::before { font-size: clamp(24px, 2.2vw, 32px); }
+.theme-provence .stat b small { font-size: .5em; letter-spacing: .06em; }
+.theme-provence .stats--pv7 .stat { padding-left: 20px; padding-right: 14px; }
+
+/* Консалтинг: подзаголовок под h1 */
+.cs-slogan { margin: 14px 0 18px; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.5; color: var(--ink); max-width: 560px; }
