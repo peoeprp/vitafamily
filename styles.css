@@ -2172,3 +2172,10 @@ br.br-air { display: none; }
 
 /* Консалтинг: подзаголовок под h1 */
 .cs-slogan { margin: 14px 0 18px; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.5; color: var(--ink); max-width: 560px; }
+
+/* Leckoff: два телефона подряд */
+.call__phone + .call__phone { margin-top: -14px; }
+.theme-leckoff .vh__cell .vh__phone { display: block; }
+.theme-leckoff .vh__cell .vh__phone + .vh__phone { margin-top: 4px; }
+.footer__phone + .footer__phone { margin-top: 4px; }
+.bk__btn + .bk__btn { margin-top: 10px; }
