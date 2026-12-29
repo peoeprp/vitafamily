@@ -374,11 +374,14 @@ document.querySelectorAll('.projects').forEach(p => {
   });
 
   const cache = {};
+  // папки, где важен порядок по имени файла (1.webp, 2.webp, …) — gallery-config.js → orderByName
+  const byName = (a, b) => a.name.localeCompare(b.name, 'ru', { numeric: true, sensitivity: 'base' });
   window.vitaGalleryPhotos = key => {
     if (!cache[key]) {
       const folder = cfg.folders && cfg.folders[key];
+      const sortName = (cfg.orderByName || []).includes(key);
       cache[key] = (cfg.apiKey && folder)
-        ? driveList(folder).catch(e => { console.warn('Галерея: не удалось загрузить фото с Google Диска', e); return []; })
+        ? driveList(folder).then(l => sortName ? l.slice().sort(byName) : l).catch(e => { console.warn('Галерея: не удалось загрузить фото с Google Диска', e); return []; })
         : Promise.resolve([]);
     }
     return cache[key];
@@ -403,9 +406,12 @@ document.querySelectorAll('.projects').forEach(p => {
     const palFolders = ((cfg.palette && cfg.palette[key]) || []).map(c => c.folder).filter(Boolean);
     if (cfg.apiKey && palFolders.length) {
       const lists = await Promise.all(palFolders.map(f => palList(f)));
+      // по умолчанию первыми идут фото первого цвета палитры (Айвори), затем все остальные — новые сверху
       const seen = new Set(), merged = [];
-      lists.flat().forEach(p => { if (!seen.has(p.id)) { seen.add(p.id); merged.push(p); } });
-      merged.sort((a, b) => b.t.localeCompare(a.t));
+      const first = lists[0].filter(p => !seen.has(p.id) && seen.add(p.id));
+      const rest = lists.slice(1).flat().filter(p => !seen.has(p.id) && seen.add(p.id));
+      rest.sort((a, b) => b.t.localeCompare(a.t));
+      merged.push(...first, ...rest);
       if (merged.length) photos = merged;
     }
     const tab = sec.querySelector(`.gal-tab[data-gal="${key}"]`);

@@ -2181,3 +2181,21 @@ br.br-air { display: none; }
 .bk__btn + .bk__btn { margin-top: 10px; }
 /* Leckoff, первый экран: текст в ячейках сразу под подписью (а не прижат к низу) */
 .theme-leckoff .vh__info > div > b { margin-bottom: 0; }
+
+/* Instagram в «Мы в соцсетях» (звёздочка — сноска про Meta в подвале) */
+.socials .socials__insta { position: relative; }
+.socials .socials__insta sup { position: absolute; top: -6px; right: -7px; font-size: 10px; line-height: 1; color: var(--muted); }
+
+/* Консалтинг: одна строка цифр под каждым заведением */
+.cs-proj .cs-proj__facts { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 11px; line-height: 1.6; letter-spacing: .06em; color: var(--ink); }
+.cs-proj span:last-of-type { font-size: 13px; color: var(--muted); }
+
+/* Консалтинг: стоимость */
+.cs-prices { margin-top: 30px; border-top: 1px solid var(--line); }
+.cs-price { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 8px 32px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.cs-price__name { font-size: clamp(17px, 1.6vw, 21px); line-height: 1.35; }
+.cs-price__name em { display: block; margin-top: 4px; font-style: normal; font-size: 13px; color: var(--muted); }
+.cs-price__sum { font-family: var(--serif); font-weight: 300; font-size: clamp(22px, 2.4vw, 32px); white-space: nowrap; color: var(--accent); }
+.cs-price__sum small { font-size: .55em; margin-left: 2px; }
+.cs-prices__btn { margin-top: 30px; }
+@media (max-width: 600px) { .cs-price { grid-template-columns: 1fr; } .cs-price__sum { font-size: 24px; } }

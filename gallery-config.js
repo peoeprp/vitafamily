@@ -47,5 +47,8 @@ window.GALLERY_CONFIG = {
       { colors: ['#6B7442', '#6E1A2B'], name: 'Оливковый + бургунди', photo: '', folder: '1eyrgJBkKJAaLwCd1U8-TkgWl1ISTt7dT' }
     ]
   },
+  /* Папки, где фото идут строго по имени файла: 1.webp, 2.webp, 3.webp… (10 — после 9).
+     Слайдер Provence: чтобы поменять фото, замените файл с тем же номером в папке 'pv-hero'. */
+  orderByName: ['pv-hero'],
   perPage: 12          // сколько фото показывать сразу, остальные — по кнопке «Показать ещё»
 };
