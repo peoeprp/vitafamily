@@ -2215,3 +2215,25 @@ br.br-air { display: none; }
 @media (min-width: 601px) and (max-width: 1100px) {
   .theme-provence .stats--pv7 .stat:nth-child(5) { grid-column: span 2; }
 }
+
+/* ===== Консалтинг: палитра «Графит и латунь» (вариант A) =====
+   фон #F4F1EC · графит #1E1E1E · латунь #9A7B4F · светлая латунь на тёмном #C9B48E */
+.theme-consult {
+  --bg: #F4F1EC; --ink: #1E1E1E; --muted: #5E5A54; --line: rgba(30, 30, 30, .14);
+  --accent: #9A7B4F; --accent-dark: #7E6440; --accent-on-dark: #C9B48E;
+  --dark: #1E1E1E; --on-dark: #F4F1EC; --on-dark-muted: rgba(244, 241, 236, .68);
+  --soft: #E9E4DA; --card: #FAF8F4;
+}
+body.theme-consult { background: var(--bg); color: var(--ink); }
+.theme-consult .btn--fill { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.theme-consult .btn--fill:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.theme-consult .cs-badge::before { background: var(--accent); box-shadow: 0 0 0 4px rgba(154, 123, 79, .18); }
+.theme-consult .cs-tags span { border-color: var(--line); }
+.theme-consult .cs-cta p { color: var(--on-dark-muted); }
+.theme-consult .cs-cta .btn--fill { background: var(--accent); border-color: var(--accent); color: #fff; }
+.theme-consult .cs-cta .btn--fill:hover { background: var(--on-dark); border-color: var(--on-dark); color: var(--ink); }
+.theme-consult .cs-cta .btn--light { color: var(--on-dark); border-color: rgba(244, 241, 236, .4); }
+.theme-consult .cs-ribbon { background: var(--ink); color: var(--accent-on-dark); }
+.theme-consult .cs-price__sum, .theme-consult .cs-proj b { color: var(--ink); }
+.theme-consult .cs-proj__name::after { color: var(--accent); }
+.theme-consult .pv-steps li::before { color: var(--accent); }
