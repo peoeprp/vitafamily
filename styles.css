@@ -2199,3 +2199,11 @@ br.br-air { display: none; }
 .cs-price__sum small { font-size: .55em; margin-left: 2px; }
 .cs-prices__btn { margin-top: 30px; }
 @media (max-width: 600px) { .cs-price { grid-template-columns: 1fr; } .cs-price__sum { font-size: 24px; } }
+
+/* Главная: длинный заголовок карточки «Консалтинг» */
+.card__name--long { font-size: clamp(22px, 2vw, 30px); line-height: 1.15; }
+@media (max-width: 900px) { .card__name--long { font-size: 22px; } }
+.card--consult .card__name.card__name--long { font-size: clamp(22px, 2vw, 30px); line-height: 1.15; }
+@media (max-width: 900px) { .card--consult .card__name.card__name--long { font-size: 22px; } }
+/* Bazar: фото окошка — в кадре вывеска и очередь */
+.bz-photo__img[style*="entrance"] { background-position: 50% 72% !important; }
