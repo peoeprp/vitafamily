@@ -2237,3 +2237,12 @@ body.theme-consult { background: var(--bg); color: var(--ink); }
 .theme-consult .cs-price__sum, .theme-consult .cs-proj b { color: var(--ink); }
 .theme-consult .cs-proj__name::after { color: var(--accent); }
 .theme-consult .pv-steps li::before { color: var(--accent); }
+
+/* Консалтинг: шапка цветом фона страницы (графит и латунь) */
+.theme-consult .header.scrolled { background: rgba(244, 241, 236, .96); }
+@media (max-width: 900px) { .theme-consult .header { background: rgba(244, 241, 236, .96); } }
+
+/* «Прованс в цифрах»: 6 фактов — в один ряд; планшет 3 + 3; телефон по 2 (дворцы рядом) */
+.theme-provence .stats--pv6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .theme-provence .stats--pv6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .theme-provence .stats--pv6 .stat:nth-child(5) { grid-column: auto; } }
+@media (max-width: 600px) { .theme-provence .stats--pv6 { grid-template-columns: 1fr 1fr; } .theme-provence .stats--pv6 .stat:nth-child(5), .theme-provence .stats--pv6 .stat:last-child { grid-column: auto; } }
