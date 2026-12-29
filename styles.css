@@ -2207,3 +2207,11 @@ br.br-air { display: none; }
 @media (max-width: 900px) { .card--consult .card__name.card__name--long { font-size: 22px; } }
 /* Bazar: фото окошка — в кадре вывеска и очередь */
 .bz-photo__img[style*="entrance"] { background-position: 50% 72% !important; }
+/* «Прованс в цифрах» на телефоне: «8 окон» на всю ширину, два дворца — рядом в последнем ряду */
+@media (max-width: 600px) {
+  .theme-provence .stats--pv7 .stat:nth-child(5) { grid-column: 1 / -1; }
+  .theme-provence .stats--pv7 .stat:last-child { grid-column: auto; }
+}
+@media (min-width: 601px) and (max-width: 1100px) {
+  .theme-provence .stats--pv7 .stat:nth-child(5) { grid-column: span 2; }
+}
